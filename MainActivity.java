@@ -2,10 +2,14 @@ package com.karime.voces;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.media.AudioAttributes;
+import android.media.AudioFormat;
 import android.media.AudioManager;
+import android.media.AudioTrack;
 import android.media.ToneGenerator;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
@@ -21,6 +25,10 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 // Voces Famosas, aplicación de Karime. Compilación y firma de Café Tecnológico.
 public class MainActivity extends Activity {
@@ -28,176 +36,14 @@ public class MainActivity extends Activity {
     // Repositorio donde se publican las versiones en Releases
     private static final String REPO = "dioniciotrinidad93-cell/Voces-famosas.";
 
-    private static final String[] NOMBRES = {"Juan Gabriel", "Selena", "Shakira", "Joan Sebastian", "Valentín Elizalde", "Chalino Sánchez", "Jenni Rivera", "Sebastián Rulli", "Victoria Ruffo", "Eugenio Derbez", "Alejandra Guzmán", "Gloria Trevi", "Brad Pitt", "Dulce María", "Michael Jackson", "Vicente Fernández", "Pedro Infante", "Ana Gabriel", "Elvis Presley", "Whitney Houston"};
-
-    // Banco de preguntas de Karime: cada nivel es pregunta, respuesta correcta,
-    // incorrecta, incorrecta y sorpresa. Veinte artistas, sesenta preguntas.
-    private static final String[][][] NIVELES = {
-        { // Juan Gabriel
-            {"¿En qué estado de México nació Juan Gabriel?", "Michoacán", "Jalisco", "Sonora",
-             "Su nombre verdadero era Alberto Aguilera Valadez."},
-            {"¿En qué ciudad fronteriza creció?", "Ciudad Juárez", "Tijuana", "Matamoros",
-             "Su canción El Noa Noa recuerda un centro nocturno de Ciudad Juárez."},
-            {"¿Cuál de estas canciones compuso?", "Amor eterno", "Cielito lindo", "Bésame mucho",
-             "En 1990 cantó en el Palacio de Bellas Artes."}
-        },
-        { // Selena
-            {"¿En qué estado de Estados Unidos nació Selena?", "Texas", "California", "Florida",
-             "Nació en 1971, en la ciudad de Lake Jackson."},
-            {"¿Cómo se llamaba su grupo?", "Los Dinos", "Los Bukis", "Los Temerarios",
-             "Selena también diseñaba ropa y abrió sus propias boutiques."},
-            {"¿Qué gran premio ganó con el disco Selena Live?", "Un Grammy", "Un Óscar", "Un Emmy",
-             "Fue reconocida como mejor álbum mexicano americano."}
-        },
-        { // Shakira
-            {"¿En qué ciudad de Colombia nació Shakira?", "Barranquilla", "Bogotá", "Medellín",
-             "Empezó a componer canciones cuando era niña."},
-            {"¿Cuál de estos discos es de Shakira?", "Pies descalzos", "Amor prohibido", "Recuerdos",
-             "Creó la fundación Pies Descalzos para apoyar la educación infantil."},
-            {"¿Qué canción cantó para el Mundial de 2010?", "Waka Waka", "La copa de la vida", "We are the champions",
-             "Ese Mundial se jugó en Sudáfrica."}
-        },
-        { // Joan Sebastian
-            {"¿En qué pueblo de Guerrero nació?", "Juliantla", "Taxqueña", "Chilapa",
-             "Su nombre verdadero era José Manuel Figueroa."},
-            {"¿Cómo le apodaban?", "El Rey del Jaripeo", "El Charro de Huentitán", "El Divo de Juárez",
-             "Empezó a componer desde niño."},
-            {"¿Cuál de estas canciones es suya?", "Tatuajes", "Volver, volver", "La puerta negra",
-             "También compuso Secreto de amor."}
-        },
-        { // Valentín Elizalde
-            {"¿En qué estado nació?", "Sonora", "Durango", "Nayarit",
-             "Nació en la comunidad de Jitonhueca, en Etchojoa."},
-            {"¿Cuál era su apodo?", "El Gallo de Oro", "El Potro de Sinaloa", "El Coyote",
-             "Nació el 1 de febrero de 1979."},
-            {"¿Cuál de estas canciones grabó?", "Vete ya", "Amor eterno", "Tatuajes",
-             "También estudió Derecho en la Universidad de Sonora."}
-        },
-        { // Chalino Sánchez
-            {"¿En qué estado mexicano nació?", "Sinaloa", "Jalisco", "Oaxaca",
-             "Su nombre completo era Rosalino Sánchez Félix."},
-            {"¿Qué género lo hizo famoso?", "El corrido", "El bolero", "El danzón",
-             "Gran parte de su carrera la hizo en California."},
-            {"¿Cuál de estas canciones grabó?", "Nieves de enero", "Cielito lindo", "Piel canela",
-             "Esa canción le ayudó a sonar en la radio."}
-        },
-        { // Jenni Rivera
-            {"¿En qué ciudad de California nació?", "Long Beach", "San Diego", "Fresno",
-             "Era de familia mexicana."},
-            {"¿Cómo le llamaban?", "La Diva de la Banda", "La Reina del Tex-Mex", "La Doña",
-             "Varios de sus hermanos también se dedicaron a la música."},
-            {"¿Cuál de estas canciones cantaba?", "Inolvidable", "Como la flor", "Pelo suelto",
-             "También fue empresaria y figura de televisión."}
-        },
-        { // Sebastián Rulli
-            {"¿En qué país nació?", "Argentina", "España", "Venezuela",
-             "Nació en Buenos Aires en 1975."},
-            {"¿A qué se dedica principalmente?", "A la actuación", "Al futbol", "A la cocina",
-             "Antes trabajó como modelo."},
-            {"¿En qué telenovela actuó con Angelique Boyer?", "Teresa", "Rubí", "Marimar",
-             "Con los años adquirió la nacionalidad mexicana."}
-        },
-        { // Victoria Ruffo
-            {"¿En qué ciudad nació?", "Ciudad de México", "Guadalajara", "Puebla",
-             "Le llaman la reina de las telenovelas."},
-            {"¿Cuál de estas telenovelas protagonizó?", "Simplemente María", "Betty la fea", "Rebelde",
-             "También protagonizó La madrastra."},
-            {"¿Con qué comediante tuvo a su hijo José Eduardo?", "Eugenio Derbez", "Adal Ramones", "Omar Chaparro",
-             "José Eduardo también es actor."}
-        },
-        { // Eugenio Derbez
-            {"¿Cuál de estas series creó?", "La familia P. Luche", "El Chavo del Ocho", "La hora pico",
-             "Nació en la Ciudad de México en 1961."},
-            {"¿A qué personaje de Shrek dio voz en español latino?", "Burro", "Shrek", "El Gato con Botas",
-             "Su madre fue la actriz Silvia Derbez."},
-            {"¿Qué película dirigió y protagonizó?", "No se aceptan devoluciones", "Nosotros los nobles", "Roma",
-             "Actuó en CODA, ganadora del Óscar a mejor película."}
-        },
-        { // Alejandra Guzmán
-            {"¿Quién es su mamá?", "Silvia Pinal", "Verónica Castro", "Angélica María",
-             "Su papá es el cantante Enrique Guzmán."},
-            {"¿Con qué género se le identifica?", "Rock y pop", "Banda", "Bolero",
-             "La llaman la Reina de Corazones."},
-            {"¿Cuál de estas canciones es suya?", "Hacer el amor con otro", "Pelo suelto", "Como la flor",
-             "Nació en la Ciudad de México en 1968."}
-        },
-        { // Gloria Trevi
-            {"¿En qué ciudad nació?", "Monterrey", "Tijuana", "Mérida",
-             "Nació en 1968."},
-            {"¿Cuál de estas canciones es suya?", "Pelo suelto", "Mírala, míralo", "Amor prohibido",
-             "También compone muchas de sus canciones."},
-            {"¿Cuál de estas películas protagonizó?", "Pelo suelto", "Amores perros", "Frida",
-             "Se hizo famosa por su estilo rebelde."}
-        },
-        { // Brad Pitt
-            {"¿En qué país nació?", "Estados Unidos", "Inglaterra", "Australia",
-             "Nació en Shawnee, Oklahoma, en 1963."},
-            {"¿A qué guerrero interpretó en la película Troya?", "Aquiles", "Héctor", "Ulises",
-             "También es productor de cine."},
-            {"¿Por cuál película ganó el Óscar como actor de reparto?", "Había una vez en Hollywood", "Titanic", "Gladiador",
-             "También ganó un Óscar como productor de 12 años de esclavitud."}
-        },
-        { // Dulce María
-            {"¿En qué grupo cantó?", "RBD", "Timbiriche", "OV7",
-             "Nació en la Ciudad de México en 1985."},
-            {"¿En qué telenovela surgió ese grupo?", "Rebelde", "Clase 406", "Primer amor",
-             "Su personaje se llamaba Roberta."},
-            {"Además de cantar, ¿qué hace?", "Actúa", "Pilota aviones", "Narra futbol",
-             "Trabaja en televisión desde niña."}
-        },
-        { // Michael Jackson
-            {"¿Cómo le llamaban?", "El Rey del Pop", "El Rey del Rock", "El Jefe",
-             "Nació en Gary, Indiana, en 1958."},
-            {"¿Con qué grupo de hermanos empezó?", "The Jackson 5", "The Osmonds", "Bee Gees",
-             "Comenzó a cantar siendo niño."},
-            {"¿Cuál de estos discos es suyo?", "Thriller", "Purple Rain", "Like a Virgin",
-             "Popularizó el paso de baile llamado moonwalk."}
-        },
-        { // Vicente Fernández
-            {"¿En qué estado nació?", "Jalisco", "Sonora", "Veracruz",
-             "Le llamaban el Charro de Huentitán."},
-            {"¿Cuál de estas canciones cantaba?", "Volver, volver", "Tatuajes", "Vete ya",
-             "También actuó en muchas películas."},
-            {"¿Qué música lo hizo famoso?", "Ranchera", "Salsa", "Rock",
-             "Su hijo Alejandro también es cantante."}
-        },
-        { // Pedro Infante
-            {"¿En qué ciudad nació?", "Mazatlán", "León", "Toluca",
-             "Creció en Guamúchil, Sinaloa."},
-            {"¿Cuál de estas películas protagonizó?", "Nosotros los pobres", "Macario", "Los olvidados",
-             "Fue una estrella del cine de oro mexicano."},
-            {"¿Cuál de estas canciones cantaba?", "Amorcito corazón", "Pelo suelto", "La bikina",
-             "Le apasionaba la aviación."}
-        },
-        { // Ana Gabriel
-            {"¿En qué estado nació?", "Sinaloa", "Chiapas", "Coahuila",
-             "Nació en 1955."},
-            {"¿Cuál de estas canciones es suya?", "Simplemente amigos", "Amor prohibido", "Gavilán o paloma",
-             "Canta balada y ranchera."},
-            {"Además de cantar, ¿qué hace?", "Compone canciones", "Dirige cine", "Pinta murales",
-             "Su voz ronca es inconfundible."}
-        },
-        { // Elvis Presley
-            {"¿Cómo le llamaban?", "El Rey del Rock and Roll", "El Rey del Pop", "El Padrino del Soul",
-             "Nació en Tupelo, Misisipi, en 1935."},
-            {"¿Cómo se llamaba su casa famosa?", "Graceland", "Neverland", "Paisley Park",
-             "Está en Memphis y hoy es museo."},
-            {"¿Cuál de estas canciones cantaba?", "Jailhouse Rock", "Billie Jean", "Imagine",
-             "También actuó en más de treinta películas."}
-        },
-        { // Whitney Houston
-            {"¿En qué país nació?", "Estados Unidos", "Canadá", "Jamaica",
-             "Nació en Newark, Nueva Jersey, en 1963."},
-            {"¿En qué película actuó con Kevin Costner?", "El guardaespaldas", "Ghost", "Mujer bonita",
-             "Fue su primer gran papel en el cine."},
-            {"¿Cuál de estas canciones cantó en esa película?", "I Will Always Love You", "Vogue", "Halo",
-             "La escribió Dolly Parton."}
-        }
-    };
-
     private LinearLayout pantalla;
     private ToneGenerator tonos;
     private int cantante, nivel, puntos;
+    private AudioTrack melodia;
+    private boolean conMusica = true;
+    private int segundos = 45; // 0 significa sin límite
+    private CountDownTimer reloj;
+    private boolean enPregunta;
 
     @Override
     protected void onCreate(Bundle estado) {
@@ -208,20 +54,48 @@ public class MainActivity extends Activity {
         } catch (RuntimeException e) {
             tonos = null;
         }
+        melodia = crearMelodia();
         inicio();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (conMusica && melodia != null) melodia.play();
+        if (enPregunta) pregunta();
+    }
+
+    @Override
+    protected void onPause() {
+        detenerReloj();
+        if (melodia != null) melodia.pause();
+        super.onPause();
     }
 
     @Override
     protected void onDestroy() {
         if (tonos != null) tonos.release();
+        if (melodia != null) melodia.release();
         super.onDestroy();
     }
 
     private void inicio() {
-        nuevaPantalla("Voces Famosas, de Karime. Elige un artista.");
-        for (int i = 0; i < NOMBRES.length; i++) {
+        nuevaPantalla("Voces Famosas. Elige un artista.");
+        boton(conMusica ? "Música: activada" : "Música: desactivada", v -> {
+            conMusica = !conMusica;
+            if (melodia != null) {
+                if (conMusica) melodia.play();
+                else melodia.pause();
+            }
+            inicio();
+        });
+        boton(segundos == 0 ? "Tiempo: sin límite" : "Tiempo: " + segundos + " segundos", v -> {
+            segundos = segundos == 45 ? 60 : segundos == 60 ? 0 : 45;
+            inicio();
+        });
+        for (int i = 0; i < Preguntas.NOMBRES.length; i++) {
             final int elegido = i;
-            boton(NOMBRES[i], v -> {
+            boton(Preguntas.NOMBRES[i], v -> {
                 cantante = elegido;
                 nivel = 0;
                 puntos = 0;
@@ -232,11 +106,10 @@ public class MainActivity extends Activity {
     }
 
     private void pregunta() {
-        final String[] n = NIVELES[cantante][nivel];
-        nuevaPantalla(NOMBRES[cantante] + ". Nivel " + (nivel + 1) + " de 3. " + n[0]);
-        // La respuesta correcta cambia de lugar en cada nivel
-        String[] opciones = new String[3];
-        for (int i = 0; i < 3; i++) opciones[(i + nivel + cantante) % 3] = n[1 + i];
+        final String[] n = Preguntas.NIVELES[cantante][nivel];
+        nuevaPantalla("Nivel " + (nivel + 1) + " de 3. " + n[0]);
+        List<String> opciones = new ArrayList<>(Arrays.asList(n[1], n[2], n[3]));
+        Collections.shuffle(opciones);
         for (String opcion : opciones) {
             boton(opcion, v -> {
                 if (opcion.equals(n[1])) acierto(n[4]);
@@ -244,6 +117,71 @@ public class MainActivity extends Activity {
             });
         }
         boton("Volver al inicio", v -> inicio());
+        enPregunta = true;
+        iniciarReloj();
+    }
+
+    private void iniciarReloj() {
+        if (segundos == 0) return;
+        final TextView tiempo = new TextView(this);
+        tiempo.setTextSize(24);
+        tiempo.setText("Tienes " + segundos + " segundos.");
+        pantalla.addView(tiempo, 1);
+        reloj = new CountDownTimer(segundos * 1000L, 1000) {
+            private boolean avisado;
+
+            @Override
+            public void onTick(long falta) {
+                int s = (int) Math.ceil(falta / 1000.0);
+                tiempo.setText("Quedan " + s + " segundos.");
+                if (s <= 10 && !avisado) {
+                    avisado = true;
+                    sonar(ToneGenerator.TONE_PROP_BEEP2, 300);
+                    tiempo.announceForAccessibility("Quedan 10 segundos");
+                }
+            }
+
+            @Override
+            public void onFinish() {
+                sonar(ToneGenerator.TONE_PROP_NACK, 500);
+                nuevaPantalla("Se acabó el tiempo.");
+                boton("Intentar otra vez", v -> pregunta());
+                boton("Volver al inicio", v -> inicio());
+            }
+        }.start();
+    }
+
+    private void detenerReloj() {
+        if (reloj != null) reloj.cancel();
+        reloj = null;
+    }
+
+    // Melodía original creada por la propia app, sin derechos de terceros
+    private AudioTrack crearMelodia() {
+        final int frecuencia = 22050;
+        double[] notas = {262, 330, 392, 440, 392, 330, 294, 330, 392, 523, 440, 392, 330, 294, 262, 262};
+        int largo = frecuencia / 2;
+        short[] datos = new short[notas.length * largo];
+        for (int n = 0; n < notas.length; n++) {
+            for (int i = 0; i < largo; i++) {
+                double suave = Math.sin(Math.PI * i / largo);
+                datos[n * largo + i] = (short) (3500 * suave * Math.sin(2 * Math.PI * notas[n] * i / frecuencia));
+            }
+        }
+        AudioTrack pista = new AudioTrack.Builder()
+                .setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_GAME)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                .setAudioFormat(new AudioFormat.Builder()
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                        .setSampleRate(frecuencia)
+                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                .setTransferMode(AudioTrack.MODE_STATIC)
+                .setBufferSizeInBytes(datos.length * 2)
+                .build();
+        pista.write(datos, 0, datos.length);
+        pista.setLoopPoints(0, datos.length, -1);
+        return pista;
     }
 
     private void acierto(String sorpresa) {
@@ -264,7 +202,7 @@ public class MainActivity extends Activity {
     }
 
     private void fin() {
-        nuevaPantalla("¡Terminaste! Descubriste " + puntos + " sorpresas de " + NOMBRES[cantante] + ".");
+        nuevaPantalla("¡Terminaste! Descubriste " + puntos + " sorpresas de " + Preguntas.NOMBRES[cantante] + ".");
         boton("Jugar otra vez", v -> inicio());
     }
 
@@ -344,11 +282,14 @@ public class MainActivity extends Activity {
         return digitos.isEmpty() ? 0 : Integer.parseInt(digitos);
     }
 
+
     private void sonar(int tono, int milisegundos) {
         if (tonos != null) tonos.startTone(tono, milisegundos);
     }
 
     private void nuevaPantalla(String titulo) {
+        detenerReloj();
+        enPregunta = false;
         ScrollView desplazamiento = new ScrollView(this);
         desplazamiento.setFitsSystemWindows(true);
         pantalla = new LinearLayout(this);
