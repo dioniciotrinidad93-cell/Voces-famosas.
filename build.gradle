@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application' version '8.13.0'
+}
+
+// Llave fija del proyecto comunitario, la misma de Estudio Radio TV:
+// así cada versión nueva se instala encima de la anterior sin borrar la app.
+// Va guardada en texto (estudio.keystore.b64) y aquí se reconstruye el
+// archivo de la llave antes de firmar. No es una firma personal.
+def llaveTexto = file('estudio.keystore.b64')
+if (llaveTexto.exists()) {
+    file('estudio.keystore').bytes =
+            llaveTexto.text.replaceAll('\\s', '').decodeBase64()
+}
+
+android {
+    namespace 'com.karime.voces'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.karime.voces'
+        minSdk 28
+        targetSdk 36
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        // Al publicar una versión nueva de Karime, subir este número:
+        // la etiqueta de Releases y el botón de actualizaciones lo usan.
+        versionName '1.0'
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+        }
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('estudio.keystore')
+            storePassword 'estudio2026'
+            keyAlias 'estudio'
+            keyPassword 'estudio2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
