@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Solo para el botón de buscar actualizaciones -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <application
         android:label="Voces Famosas"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">

@@ -2,12 +2,15 @@ package com.karime.voces;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.ToneGenerator;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
@@ -45,6 +48,10 @@ public class MainActivity extends Activity {
     private int segundos = 45; // 0 significa sin límite
     private CountDownTimer reloj;
     private boolean enPregunta;
+    private boolean conEfectos = true, conVibracion = true;
+    private int racha, mejorRacha;
+    private SharedPreferences ajustes;
+    private final Efectos efectos = new Efectos();
 
     @Override
     protected void onCreate(Bundle estado) {
@@ -56,6 +63,8 @@ public class MainActivity extends Activity {
             tonos = null;
         }
         melodia = prepararMusica();
+        ajustes = getSharedPreferences("voces", MODE_PRIVATE);
+        mejorRacha = ajustes.getInt("mejorRacha", 0);
         inicio();
     }
 
@@ -76,12 +85,21 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         if (tonos != null) tonos.release();
+        efectos.liberar();
         if (melodia != null) melodia.release();
         super.onDestroy();
     }
 
     private void inicio() {
-        nuevaPantalla("Voces Famosas. Elige un artista.");
+        nuevaPantalla("Voces Famosas. Elige un artista. Tu mejor racha es de " + mejorRacha + ".");
+        boton(conEfectos ? "Efectos de sonido: activados" : "Efectos de sonido: desactivados", v -> {
+            conEfectos = !conEfectos;
+            inicio();
+        });
+        boton(conVibracion ? "Vibración: activada" : "Vibración: desactivada", v -> {
+            conVibracion = !conVibracion;
+            inicio();
+        });
         boton(conMusica ? "Música: activada" : "Música: desactivada", v -> {
             conMusica = !conMusica;
             if (melodia != null) {
@@ -108,7 +126,7 @@ public class MainActivity extends Activity {
 
     private void pregunta() {
         final String[] n = Preguntas.NIVELES[cantante][nivel];
-        nuevaPantalla("Nivel " + (nivel + 1) + " de 3. " + n[0]);
+        nuevaPantalla("Nivel " + (nivel + 1) + " de " + Preguntas.NIVELES[cantante].length + ". " + n[0]);
         List<String> opciones = new ArrayList<>(Arrays.asList(n[1], n[2], n[3]));
         Collections.shuffle(opciones);
         for (String opcion : opciones) {
@@ -117,6 +135,14 @@ public class MainActivity extends Activity {
                 else fallo();
             });
         }
+        boton("Repetir la pregunta", v -> {
+            // El foco vuelve al título y el lector lo lee otra vez
+            View titulo = pantalla.getChildAt(0);
+            titulo.performAccessibilityAction(
+                    AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS, null);
+            titulo.performAccessibilityAction(
+                    AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
+        });
         boton("Volver al inicio", v -> inicio());
         enPregunta = true;
         iniciarReloj();
@@ -144,7 +170,8 @@ public class MainActivity extends Activity {
 
             @Override
             public void onFinish() {
-                sonar(ToneGenerator.TONE_PROP_NACK, 500);
+                racha = 0;
+                avisar(Efectos.FALLO, new long[]{0, 500});
                 nuevaPantalla("Se acabó el tiempo.");
                 boton("Intentar otra vez", v -> pregunta());
                 boton("Volver al inicio", v -> inicio());
@@ -186,22 +213,29 @@ public class MainActivity extends Activity {
 
     private void acierto(String sorpresa) {
         puntos++;
-        sonar(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 900);
-        nuevaPantalla("¡Correcto! Tu sorpresa: " + sorpresa);
+        racha++;
+        if (racha > mejorRacha) {
+            mejorRacha = racha;
+            ajustes.edit().putInt("mejorRacha", mejorRacha).apply();
+        }
+        avisar(Efectos.ACIERTO, new long[]{0, 80, 100, 80});
+        nuevaPantalla("¡Correcto! Llevas " + racha + " seguidas. Tu sorpresa: " + sorpresa);
         boton("Continuar", v -> {
             nivel++;
-            if (nivel < 3) pregunta();
+            if (nivel < Preguntas.NIVELES[cantante].length) pregunta();
             else fin();
         });
     }
 
     private void fallo() {
-        sonar(ToneGenerator.TONE_PROP_NACK, 500);
+        racha = 0;
+        avisar(Efectos.FALLO, new long[]{0, 500});
         nuevaPantalla("Casi. Inténtalo otra vez.");
         boton("Volver a la pregunta", v -> pregunta());
     }
 
     private void fin() {
+        avisar(Efectos.VICTORIA, new long[]{0, 100, 100, 100, 100, 400});
         nuevaPantalla("¡Terminaste! Descubriste " + puntos + " sorpresas de " + Preguntas.NOMBRES[cantante] + ".");
         boton("Jugar otra vez", v -> inicio());
     }
@@ -282,6 +316,15 @@ public class MainActivity extends Activity {
         return digitos.isEmpty() ? 0 : Integer.parseInt(digitos);
     }
 
+
+    // Efecto de sonido y vibración distintos para cada resultado
+    private void avisar(int efecto, long[] patron) {
+        if (conEfectos) efectos.tocar(efecto);
+        Vibrator vibrador = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+        if (conVibracion && vibrador != null && vibrador.hasVibrator()) {
+            vibrador.vibrate(VibrationEffect.createWaveform(patron, -1));
+        }
+    }
 
     private void sonar(int tono, int milisegundos) {
         if (tonos != null) tonos.startTone(tono, milisegundos);
