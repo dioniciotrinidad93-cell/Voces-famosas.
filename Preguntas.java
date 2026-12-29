@@ -1,9 +1,9 @@
 package com.karime.voces;
 
 final class Preguntas {
-    static final String[] NOMBRES = {"Carlos Rivera", "Paulina Goto", "Calibre 50", "Banda MS", "Juan Gabriel", "Selena", "Shakira", "Joan Sebastian", "Valentín Elizalde", "Chalino Sánchez", "Jenni Rivera", "Sebastián Rulli", "Victoria Ruffo", "Eugenio Derbez", "Alejandra Guzmán", "Gloria Trevi", "Brad Pitt", "Dulce María", "Michael Jackson", "Vicente Fernández", "Pedro Infante", "Ana Gabriel", "Elvis Presley", "Whitney Houston", "José José", "Chespirito", "Florinda Meza", "Rubén Aguirre", "María Antonieta de las Nieves", "Cantinflas", "Tin Tan", "Timbiriche", "Maná", "Los Bukis", "Caifanes", "Bon Jovi", "Guns N' Roses", "Backstreet Boys", "New Kids on the Block", "El Chavo del 8", "Friends", "Los Simpson", "Titanic", "El Rey León", "Toy Story", "Volver al futuro"};
+    static final String[] NOMBRES = {"Carlos Rivera", "Paulina Goto", "Calibre 50", "Banda MS", "Juan Gabriel", "Selena", "Shakira", "Joan Sebastian", "Valentín Elizalde", "Chalino Sánchez", "Jenni Rivera", "Sebastián Rulli", "Victoria Ruffo", "Eugenio Derbez", "Alejandra Guzmán", "Gloria Trevi", "Brad Pitt", "Dulce María", "Michael Jackson", "Vicente Fernández", "Pedro Infante", "Ana Gabriel", "Elvis Presley", "Whitney Houston", "José José", "Chespirito", "Florinda Meza", "Rubén Aguirre", "María Antonieta de las Nieves", "Cantinflas", "Tin Tan", "Timbiriche", "Maná", "Los Bukis", "Caifanes", "Bon Jovi", "Guns N' Roses", "Backstreet Boys", "New Kids on the Block", "El Chavo del 8", "Friends", "Los Simpson", "Titanic", "El Rey León", "Toy Story", "Volver al futuro", "Eiza González", "Gael García Bernal", "Zendaya", "Angelique Boyer", "Lucero", "Thalía", "Fernando Colunga", "Tom Hanks", "Arnold Schwarzenegger", "RBD", "Los Temerarios", "Bronco", "Los Tigres del Norte", "Grupo Firme", "Queen", "Café Tacvba", "La familia P. Luche", "Betty la fea", "Alf", "Stranger Things", "La casa de papel", "Merlina", "Coco", "Frozen", "E.T. el extraterrestre", "Jurassic Park", "Mi pobre angelito", "Ghost, la sombra del amor", "La Bamba"};
 
-    static final String[] CATEGORIAS = {"Cantantes", "Cantantes", "Grupos", "Grupos", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Cantantes", "Cantantes", "Actores y actrices", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas"};
+    static final String[] CATEGORIAS = {"Cantantes", "Cantantes", "Grupos", "Grupos", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Cantantes", "Cantantes", "Actores y actrices", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Películas", "Películas", "Películas"};
 
     static final String[][][] NIVELES = {
         {
@@ -248,6 +248,151 @@ final class Preguntas {
         },
         {
             {"¿Qué automóvil es la máquina del tiempo?", "Un DeLorean", "Un Mustang", "Un Volkswagen", "El protagonista es Marty McFly."}
+        },
+        {
+            {"¿En qué país nació?", "México", "España", "Colombia", "Nació en la Ciudad de México en 1990."},
+            {"¿Qué telenovela juvenil protagonizó?", "Lola, érase una vez", "Rebelde", "Clase 406", "Esa telenovela la dio a conocer."},
+            {"¿En cuál de estas películas de Hollywood actuó?", "Baby Driver", "Titanic", "Frozen", "Interpretó a Darling."}
+        },
+        {
+            {"¿En qué ciudad nació?", "Guadalajara", "Monterrey", "Puebla", "Nació en 1978."},
+            {"¿A qué personaje de Coco dio voz?", "Héctor", "Miguel", "Ernesto de la Cruz", "Lo hizo en inglés y en español."},
+            {"¿A quién interpretó en Diarios de motocicleta?", "Al Che Guevara", "A Pancho Villa", "A Simón Bolívar", "La película narra un viaje por Sudamérica."}
+        },
+        {
+            {"¿En qué serie interpreta a Rue?", "Euphoria", "Friends", "Merlina", "Ganó premios Emmy por ese papel."},
+            {"¿En qué películas interpreta a MJ?", "Spider-Man", "Batman", "Harry Potter", "Actúa junto a Tom Holland."},
+            {"¿A qué personaje interpreta en Duna?", "Chani", "Leia", "Katniss", "También es cantante."}
+        },
+        {
+            {"¿En qué país nació?", "Francia", "Argentina", "Italia", "Creció en México."},
+            {"¿Qué telenovela protagonizó en 2010?", "Teresa", "Marimar", "Esmeralda", "Fue uno de sus grandes éxitos."},
+            {"¿En qué telenovela juvenil actuó como Vico?", "Rebelde", "Carrusel", "Amigas y rivales", "Vico era alumna del Elite Way School."}
+        },
+        {
+            {"¿Qué telenovela protagonizó de niña?", "Chispita", "Carrusel", "Teresa", "Se transmitió en los años 80."},
+            {"¿En cuál telenovela interpretó a tres hermanas?", "Lazos de amor", "Rubí", "Marimar", "Se estrenó en 1995."},
+            {"¿Cómo le apodan?", "La Novia de América", "La Doña", "La Reina del Tex-Mex", "También es cantante."}
+        },
+        {
+            {"¿Cuál de estas telenovelas protagonizó?", "Marimar", "Teresa", "La usurpadora", "Se estrenó en 1994."},
+            {"¿En qué grupo cantó de joven?", "Timbiriche", "RBD", "Jeans", "Después triunfó como solista."},
+            {"¿Cuál completa su famosa trilogía de Marías?", "María la del barrio", "Simplemente María", "María Isabel", "La primera fue María Mercedes."}
+        },
+        {
+            {"¿Con quién protagonizó María la del barrio?", "Thalía", "Lucero", "Victoria Ruffo", "Se estrenó en 1995."},
+            {"¿En cuál telenovela actuó con Gabriela Spanic?", "La usurpadora", "Rubí", "Teresa", "Se estrenó en 1998."},
+            {"¿Con qué actriz protagonizó Esmeralda?", "Leticia Calderón", "Adela Noriega", "Angelique Boyer", "Fue un galán muy popular de los años 90."}
+        },
+        {
+            {"¿En qué película dijo que la vida es como una caja de chocolates?", "Forrest Gump", "Ghost", "Titanic", "Ganó el Óscar por ese papel."},
+            {"¿A qué personaje de Toy Story da voz en inglés?", "Woody", "Buzz", "Rex", "Woody es un vaquero."},
+            {"¿En qué película de 1988 es un niño en cuerpo de adulto?", "Quisiera ser grande", "Mi pobre angelito", "La máscara", "En inglés se llama Big."}
+        },
+        {
+            {"¿En qué país nació?", "Austria", "Alemania", "Suiza", "Fue campeón de fisicoculturismo."},
+            {"¿En qué película de 1984 es un robot asesino?", "Terminator", "RoboCop", "Depredador", "Es famosa su frase: volveré."},
+            {"¿De qué estado fue gobernador?", "California", "Texas", "Florida", "Gobernó de 2003 a 2011."}
+        },
+        {
+            {"¿De qué telenovela surgió el grupo?", "Rebelde", "Clase 406", "Miss XV", "Debutó en 2004."},
+            {"¿Cuántos integrantes tenía originalmente?", "Seis", "Cuatro", "Ocho", "Tres mujeres y tres hombres."},
+            {"¿Cuál canción es suya?", "Sólo quédate en silencio", "Vuela, vuela", "Tu cárcel", "En 2023 hicieron una gira de regreso."}
+        },
+        {
+            {"¿De qué estado son?", "Zacatecas", "Sonora", "Tabasco", "Son originarios de Fresnillo."},
+            {"¿Qué parentesco tienen Adolfo y Gustavo Ángel?", "Hermanos", "Primos", "Padre e hijo", "Son el alma del grupo."},
+            {"¿Cuál canción es suya?", "Te quiero", "Tu cárcel", "Que no quede huella", "Son famosos por sus baladas románticas."}
+        },
+        {
+            {"¿Quién es su vocalista más conocido?", "Lupe Esparza", "Marco Antonio Solís", "Eduin Caz", "El grupo es de Apodaca, Nuevo León."},
+            {"¿Cuál canción es suya?", "Que no quede huella", "Tu cárcel", "Querida", "Fue un gran éxito."},
+            {"¿Qué música tocan?", "Grupera", "Salsa", "Jazz", "Fueron muy populares en los años 90."}
+        },
+        {
+            {"¿Cómo se les conoce?", "Los Jefes de Jefes", "Los Reyes del Pop", "Los Dinos", "Han ganado premios Grammy."},
+            {"¿Cuál corrido es suyo?", "Contrabando y traición", "El tierno se fue", "Nieves de enero", "Cuenta la historia de Camelia la Texana."},
+            {"¿Qué instrumento destaca en su música?", "El acordeón", "El arpa", "El violín", "Son originarios de Sinaloa."}
+        },
+        {
+            {"¿En qué ciudad se formó?", "Tijuana", "Mazatlán", "Monterrey", "Se formó en la década de 2010."},
+            {"¿Quién es su vocalista?", "Eduin Caz", "Edén Muñoz", "Lupe Esparza", "Sus conciertos reúnen multitudes."},
+            {"¿Cuál canción es suya?", "Ya supérame", "Como la flor", "Oye mi amor", "Fue un enorme éxito en 2021."}
+        },
+        {
+            {"¿Quién fue su famoso vocalista?", "Freddie Mercury", "Elton John", "David Bowie", "Tenía una voz extraordinaria."},
+            {"¿De qué país es el grupo?", "Inglaterra", "Estados Unidos", "Irlanda", "Se formó en Londres."},
+            {"¿Cuál canción es suya?", "Bohemian Rhapsody", "Hotel California", "Imagine", "Una película de 2018 lleva ese nombre."}
+        },
+        {
+            {"¿Quién es su vocalista?", "Rubén Albarrán", "Saúl Hernández", "Fher Olvera", "Cambia de nombre artístico con frecuencia."},
+            {"¿Cuál canción es suya?", "Ingrata", "Oye mi amor", "Tu cárcel", "Aparece en el disco Re."},
+            {"¿De dónde es el grupo?", "Del Estado de México", "De Yucatán", "De Chihuahua", "Surgieron en Ciudad Satélite."}
+        },
+        {
+            {"¿Cómo se llama el papá?", "Ludovico", "Lucho", "Homero", "Lo interpreta Eugenio Derbez."},
+            {"¿Cómo se llama la mamá?", "Federica", "Florinda", "Francisca", "La interpreta Consuelo Duval."},
+            {"¿En qué ciudad viven?", "Ciudad Peluche", "Springfield", "Villa Chica", "Todo allí parece de peluche."}
+        },
+        {
+            {"¿De qué país es la serie original?", "Colombia", "México", "Venezuela", "Se estrenó en 1999."},
+            {"¿Cómo se llama la empresa de modas?", "Ecomoda", "Modatex", "Vogue", "Betty empieza como secretaria."},
+            {"¿De quién se enamora Betty?", "Armando Mendoza", "Mario Calderón", "Nicolás Mora", "Nicolás es su mejor amigo."}
+        },
+        {
+            {"¿De qué planeta viene Alf?", "Melmac", "Marte", "Krypton", "La serie comenzó en 1986."},
+            {"¿Qué animal quiere comerse?", "Gatos", "Perros", "Conejos", "La familia tiene un gato llamado Suertudo."},
+            {"¿Cómo se apellida la familia que lo recibe?", "Tanner", "Simpson", "Geller", "Alf cayó en su cochera."}
+        },
+        {
+            {"¿Cómo se llama la niña con poderes?", "Once", "Max", "Nancy", "En inglés la llaman Eleven."},
+            {"¿En qué pueblo ocurre la historia?", "Hawkins", "Derry", "Riverdale", "Comienza en 1983."},
+            {"¿Qué comida le encanta a Once?", "Los waffles", "El sushi", "Las enchiladas", "Los come congelados de caja."}
+        },
+        {
+            {"¿Quién planea el asalto?", "El Profesor", "Berlín", "Denver", "La serie es española."},
+            {"¿La máscara de qué artista usan?", "Dalí", "Picasso", "Frida Kahlo", "Visten overoles rojos."},
+            {"¿Qué nombres usan los asaltantes?", "Ciudades", "Colores", "Animales", "Tokio narra la historia."}
+        },
+        {
+            {"¿Quién interpreta a Merlina?", "Jenna Ortega", "Zendaya", "Millie Bobby Brown", "Es parte de la familia Addams."},
+            {"¿Cómo se llama su escuela?", "Nevermore", "Hogwarts", "Elite Way", "En español se le llama Nunca Más."},
+            {"¿Cómo se llama la mano que la acompaña?", "Dedos", "Manitas locas", "Garra", "En inglés se llama Thing."}
+        },
+        {
+            {"¿Cómo se llama el niño protagonista?", "Miguel", "Héctor", "Marco", "Sueña con ser músico."},
+            {"¿En qué fecha ocurre la historia?", "Día de Muertos", "Navidad", "Año Nuevo", "Ganó dos premios Óscar."},
+            {"¿Quién es Dante?", "Un perro xoloitzcuintle", "Un gato", "Un burro", "Acompaña a Miguel en su viaje."}
+        },
+        {
+            {"¿Quién tiene poderes de hielo?", "Elsa", "Anna", "Olaf", "Su hermana es Anna."},
+            {"¿Qué es Olaf?", "Un muñeco de nieve", "Un reno", "Un trol", "Le gustan los abrazos calientitos."},
+            {"¿Cómo se llama el reno?", "Sven", "Kristoff", "Hans", "Es el mejor amigo de Kristoff."}
+        },
+        {
+            {"¿Quién la dirigió?", "Steven Spielberg", "George Lucas", "James Cameron", "Se estrenó en 1982."},
+            {"¿Cómo se llama el niño que lo cuida?", "Elliott", "Marty", "Kevin", "Su hermanita es Gertie."},
+            {"¿Qué quiere hacer E.T.?", "Llamar a casa", "Ir a la escuela", "Aprender a nadar", "Su dedo se ilumina."}
+        },
+        {
+            {"¿Qué animales reviven en el parque?", "Dinosaurios", "Mamuts", "Dragones", "Se estrenó en 1993."},
+            {"¿De dónde sacan el ADN?", "De un mosquito en ámbar", "De un huevo en el hielo", "De una pintura", "El mosquito quedó atrapado hace millones de años."},
+            {"¿En qué isla está el parque?", "Isla Nublar", "Isla Calavera", "Isla Tortuga", "La isla está cerca de Costa Rica."}
+        },
+        {
+            {"¿Cómo se llama el niño?", "Kevin", "Elliott", "Andy", "Lo interpreta Macaulay Culkin."},
+            {"¿En qué época del año ocurre?", "Navidad", "Verano", "Halloween", "Se estrenó en 1990."},
+            {"¿De quién defiende su casa?", "De dos ladrones", "De un fantasma", "De un lobo", "Les pone muchas trampas."}
+        },
+        {
+            {"¿Quién interpreta a Sam?", "Patrick Swayze", "Richard Gere", "Tom Cruise", "Se estrenó en 1990."},
+            {"¿Qué hace Molly en la famosa escena?", "Trabaja cerámica", "Pinta un cuadro", "Toca el piano", "Molly es Demi Moore."},
+            {"¿Quién ganó un Óscar como la médium?", "Whoopi Goldberg", "Julia Roberts", "Meg Ryan", "Su personaje se llama Oda Mae."}
+        },
+        {
+            {"¿La vida de qué cantante cuenta?", "Ritchie Valens", "Elvis Presley", "Buddy Holly", "Se estrenó en 1987."},
+            {"¿Quién lo interpreta?", "Lou Diamond Phillips", "Antonio Banderas", "John Travolta", "Fue un papel muy recordado."},
+            {"¿Qué grupo interpretó la música?", "Los Lobos", "Queen", "Caifanes", "Su versión de La Bamba fue un gran éxito."}
         }
     };
 }
