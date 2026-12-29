@@ -2,10 +2,8 @@ package com.karime.voces;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.media.AudioAttributes;
-import android.media.AudioFormat;
 import android.media.AudioManager;
-import android.media.AudioTrack;
+import android.media.MediaPlayer;
 import android.media.ToneGenerator;
 import android.net.Uri;
 import android.os.Bundle;
@@ -21,6 +19,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -39,7 +40,7 @@ public class MainActivity extends Activity {
     private LinearLayout pantalla;
     private ToneGenerator tonos;
     private int cantante, nivel, puntos;
-    private AudioTrack melodia;
+    private MediaPlayer melodia;
     private boolean conMusica = true;
     private int segundos = 45; // 0 significa sin límite
     private CountDownTimer reloj;
@@ -54,21 +55,21 @@ public class MainActivity extends Activity {
         } catch (RuntimeException e) {
             tonos = null;
         }
-        melodia = crearMelodia();
+        melodia = prepararMusica();
         inicio();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (conMusica && melodia != null) melodia.play();
+        if (conMusica && melodia != null && !melodia.isPlaying()) melodia.start();
         if (enPregunta) pregunta();
     }
 
     @Override
     protected void onPause() {
         detenerReloj();
-        if (melodia != null) melodia.pause();
+        if (melodia != null && melodia.isPlaying()) melodia.pause();
         super.onPause();
     }
 
@@ -84,8 +85,8 @@ public class MainActivity extends Activity {
         boton(conMusica ? "Música: activada" : "Música: desactivada", v -> {
             conMusica = !conMusica;
             if (melodia != null) {
-                if (conMusica) melodia.play();
-                else melodia.pause();
+                if (conMusica) melodia.start();
+                else if (melodia.isPlaying()) melodia.pause();
             }
             inicio();
         });
@@ -156,32 +157,31 @@ public class MainActivity extends Activity {
         reloj = null;
     }
 
-    // Melodía original creada por la propia app, sin derechos de terceros
-    private AudioTrack crearMelodia() {
-        final int frecuencia = 22050;
-        double[] notas = {262, 330, 392, 440, 392, 330, 294, 330, 392, 523, 440, 392, 330, 294, 262, 262};
-        int largo = frecuencia / 2;
-        short[] datos = new short[notas.length * largo];
-        for (int n = 0; n < notas.length; n++) {
-            for (int i = 0; i < largo; i++) {
-                double suave = Math.sin(Math.PI * i / largo);
-                datos[n * largo + i] = (short) (3500 * suave * Math.sin(2 * Math.PI * notas[n] * i / frecuencia));
+    // Pista de fondo de Google Flow Music, elegida por Dionisio para la app
+    // de Karime. Va dentro del APK (assets/musica.m4a), en loop y bajita
+    // para no tapar la voz del lector de pantalla.
+    private MediaPlayer prepararMusica() {
+        try {
+            File archivo = new File(getCacheDir(), "musica.m4a");
+            if (!archivo.exists() || archivo.length() == 0) {
+                try (InputStream entrada = getAssets().open("musica.m4a");
+                     FileOutputStream salida = new FileOutputStream(archivo)) {
+                    byte[] bufer = new byte[8192];
+                    int leidos;
+                    while ((leidos = entrada.read(bufer)) != -1) {
+                        salida.write(bufer, 0, leidos);
+                    }
+                }
             }
+            MediaPlayer reproductor = new MediaPlayer();
+            reproductor.setDataSource(archivo.getAbsolutePath());
+            reproductor.setLooping(true);
+            reproductor.setVolume(0.18f, 0.18f);
+            reproductor.prepare();
+            return reproductor;
+        } catch (Exception e) {
+            return null;
         }
-        AudioTrack pista = new AudioTrack.Builder()
-                .setAudioAttributes(new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_GAME)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-                .setAudioFormat(new AudioFormat.Builder()
-                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setSampleRate(frecuencia)
-                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
-                .setTransferMode(AudioTrack.MODE_STATIC)
-                .setBufferSizeInBytes(datos.length * 2)
-                .build();
-        pista.write(datos, 0, datos.length);
-        pista.setLoopPoints(0, datos.length, -1);
-        return pista;
     }
 
     private void acierto(String sorpresa) {

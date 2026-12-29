@@ -12,6 +12,17 @@ if (llaveTexto.exists()) {
             llaveTexto.text.replaceAll('\\s', '').decodeBase64()
 }
 
+// Pista de fondo (Google Flow Music) guardada en texto (musica.b64):
+// aquí se reconstruye como recurso de la app antes de compilar, igual
+// que la llave. Así el repositorio plano no necesita archivos binarios.
+def musicaTexto = file('musica.b64')
+if (musicaTexto.exists()) {
+    def carpetaAssets = file('src/main/assets')
+    carpetaAssets.mkdirs()
+    new File(carpetaAssets, 'musica.m4a').bytes =
+            musicaTexto.text.replaceAll('\\s', '').decodeBase64()
+}
+
 android {
     namespace 'com.karime.voces'
     compileSdk 36
