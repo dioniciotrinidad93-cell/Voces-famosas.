@@ -43,6 +43,7 @@ public class MainActivity extends Activity {
     private LinearLayout pantalla;
     private ToneGenerator tonos;
     private int cantante, nivel, puntos;
+    private String categoria;
     private MediaPlayer melodia;
     private boolean conMusica = true;
     private int segundos = 45; // 0 significa sin límite
@@ -91,7 +92,8 @@ public class MainActivity extends Activity {
     }
 
     private void inicio() {
-        nuevaPantalla("Voces Famosas. Elige un artista. Tu mejor racha es de " + mejorRacha + ".");
+        nuevaPantalla("Voces Famosas. Tu mejor racha es de " + mejorRacha + ".");
+        boton("Jugar", v -> categorias());
         boton(conEfectos ? "Efectos de sonido: activados" : "Efectos de sonido: desactivados", v -> {
             conEfectos = !conEfectos;
             inicio();
@@ -112,16 +114,46 @@ public class MainActivity extends Activity {
             segundos = segundos == 45 ? 60 : segundos == 60 ? 0 : 45;
             inicio();
         });
-        for (int i = 0; i < Preguntas.NOMBRES.length; i++) {
-            final int elegido = i;
-            boton(Preguntas.NOMBRES[i], v -> {
-                cantante = elegido;
-                nivel = 0;
-                puntos = 0;
-                pregunta();
+        boton("Buscar actualizaciones", v -> buscarActualizacion());
+        botonSalir(this::inicio);
+    }
+
+    private void categorias() {
+        nuevaPantalla("Elige una categoría.");
+        for (String c : new String[]{"Cantantes", "Actores y actrices", "Grupos", "Series", "Películas"}) {
+            boton(c, v -> {
+                categoria = c;
+                lista();
             });
         }
-        boton("Buscar actualizaciones", v -> buscarActualizacion());
+        boton("Volver al inicio", v -> inicio());
+        botonSalir(this::categorias);
+    }
+
+    private void lista() {
+        nuevaPantalla(categoria + ". Elige uno.");
+        for (int i = 0; i < Preguntas.NOMBRES.length; i++) {
+            if (!Preguntas.CATEGORIAS[i].equals(categoria)) continue;
+            final int elegido = i;
+            boton(Preguntas.NOMBRES[i], v -> empezar(elegido));
+        }
+        boton("Volver a las categorías", v -> categorias());
+        botonSalir(this::lista);
+    }
+
+    private void empezar(int elegido) {
+        cantante = elegido;
+        nivel = 0;
+        puntos = 0;
+        pregunta();
+    }
+
+    private void botonSalir(Runnable regresar) {
+        boton("Salir del juego", v -> {
+            nuevaPantalla("¿Seguro que quieres salir?");
+            boton("No, seguir jugando", w -> regresar.run());
+            boton("Sí, salir", w -> finishAndRemoveTask());
+        });
     }
 
     private void pregunta() {
@@ -143,6 +175,7 @@ public class MainActivity extends Activity {
             titulo.performAccessibilityAction(
                     AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
         });
+        boton("Volver a las categorías", v -> categorias());
         boton("Volver al inicio", v -> inicio());
         enPregunta = true;
         iniciarReloj();
@@ -237,7 +270,10 @@ public class MainActivity extends Activity {
     private void fin() {
         avisar(Efectos.VICTORIA, new long[]{0, 100, 100, 100, 100, 400});
         nuevaPantalla("¡Terminaste! Descubriste " + puntos + " sorpresas de " + Preguntas.NOMBRES[cantante] + ".");
-        boton("Jugar otra vez", v -> inicio());
+        boton("Jugar otra vez", v -> empezar(cantante));
+        boton("Volver a las categorías", v -> categorias());
+        boton("Volver al inicio", v -> inicio());
+        botonSalir(this::fin);
     }
 
     // Consulta la última versión publicada en Releases y, si es más nueva

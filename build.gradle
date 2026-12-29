@@ -23,6 +23,20 @@ if (musicaTexto.exists()) {
             musicaTexto.text.replaceAll('\\s', '').decodeBase64()
 }
 
+// Logo: micrófono dorado sobre fondo morado, creado al compilar
+def dibujos = file('src/main/res/drawable')
+dibujos.mkdirs()
+def ns = 'xmlns:android="http://schemas.android.com/apk/res/android"'
+new File(dibujos, 'icono.xml').text = """<adaptive-icon ${ns}>
+    <background android:drawable="@drawable/icono_fondo"/>
+    <foreground android:drawable="@drawable/icono_micro"/>
+</adaptive-icon>"""
+new File(dibujos, 'icono_fondo.xml').text = """<shape ${ns}><solid android:color="#4A148C"/></shape>"""
+new File(dibujos, 'icono_micro.xml').text = """<vector ${ns} android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFD54F" android:pathData="M54,27 C47,27 43,32 43,38 L43,52 C43,58 47,63 54,63 C61,63 65,58 65,52 L65,38 C65,32 61,27 54,27 Z"/>
+    <path android:strokeColor="#FFD54F" android:strokeWidth="5" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M35,51 C35,64 43,71 54,71 C65,71 73,64 73,51 M54,71 L54,81 M42,81 L66,81"/>
+</vector>"""
+
 android {
     namespace 'com.karime.voces'
     compileSdk 36
@@ -34,7 +48,7 @@ android {
         versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
         // Al publicar una versión nueva de Karime, subir este número:
         // la etiqueta de Releases y el botón de actualizaciones lo usan.
-        versionName '3.0'
+        versionName '3.1'
     }
 
     sourceSets {
