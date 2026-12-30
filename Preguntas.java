@@ -1,9 +1,9 @@
 package com.karime.voces;
 
 final class Preguntas {
-    static final String[] NOMBRES = {"Carlos Rivera", "Paulina Goto", "Calibre 50", "Banda MS", "Juan Gabriel", "Selena", "Shakira", "Joan Sebastian", "Valentín Elizalde", "Chalino Sánchez", "Jenni Rivera", "Sebastián Rulli", "Victoria Ruffo", "Eugenio Derbez", "Alejandra Guzmán", "Gloria Trevi", "Brad Pitt", "Dulce María", "Michael Jackson", "Vicente Fernández", "Pedro Infante", "Ana Gabriel", "Elvis Presley", "Whitney Houston", "José José", "Chespirito", "Florinda Meza", "Rubén Aguirre", "María Antonieta de las Nieves", "Cantinflas", "Tin Tan", "Timbiriche", "Maná", "Los Bukis", "Caifanes", "Bon Jovi", "Guns N' Roses", "Backstreet Boys", "New Kids on the Block", "El Chavo del 8", "Friends", "Los Simpson", "Titanic", "El Rey León", "Toy Story", "Volver al futuro", "Eiza González", "Gael García Bernal", "Zendaya", "Angelique Boyer", "Lucero", "Thalía", "Fernando Colunga", "Tom Hanks", "Arnold Schwarzenegger", "RBD", "Los Temerarios", "Bronco", "Los Tigres del Norte", "Grupo Firme", "Queen", "Café Tacvba", "La familia P. Luche", "Betty la fea", "Alf", "Stranger Things", "La casa de papel", "Merlina", "Coco", "Frozen", "E.T. el extraterrestre", "Jurassic Park", "Mi pobre angelito", "Ghost, la sombra del amor", "La Bamba"};
+    static final String[] NOMBRES = {"Carlos Rivera", "Paulina Goto", "Calibre 50", "Banda MS", "Juan Gabriel", "Selena", "Shakira", "Joan Sebastian", "Valentín Elizalde", "Chalino Sánchez", "Jenni Rivera", "Sebastián Rulli", "Victoria Ruffo", "Eugenio Derbez", "Alejandra Guzmán", "Gloria Trevi", "Brad Pitt", "Dulce María", "Michael Jackson", "Vicente Fernández", "Pedro Infante", "Ana Gabriel", "Elvis Presley", "Whitney Houston", "José José", "Chespirito", "Florinda Meza", "Rubén Aguirre", "María Antonieta de las Nieves", "Cantinflas", "Tin Tan", "Timbiriche", "Maná", "Los Bukis", "Caifanes", "Bon Jovi", "Guns N' Roses", "Backstreet Boys", "New Kids on the Block", "El Chavo del 8", "Friends", "Los Simpson", "Titanic", "El Rey León", "Toy Story", "Volver al futuro", "Verónica Castro", "Cristian Castro", "Christian Nodal", "Ángela Aguilar", "Luis Miguel", "Lucero", "Thalía", "Angelique Boyer", "Zendaya", "Selena Gomez", "iCarly", "Zoey 101", "Hannah Montana", "Drake y Josh", "Victorious", "Bob Esponja", "Phineas y Ferb", "High School Musical", "Camp Rock", "Frozen", "Coco", "Encanto", "Buscando a Nemo", "Harry Potter", "Eiza González", "Gael García Bernal", "Fernando Colunga", "Tom Hanks", "Arnold Schwarzenegger", "RBD", "Los Temerarios", "Bronco", "Los Tigres del Norte", "Grupo Firme", "Queen", "Café Tacvba", "La familia P. Luche", "Betty la fea", "Alf", "Stranger Things", "La casa de papel", "Merlina", "E.T. el extraterrestre", "Jurassic Park", "Mi pobre angelito", "Ghost, la sombra del amor", "La Bamba", "Geografía", "Historia de México", "Ciencia", "Animales", "Deportes", "Géneros musicales"};
 
-    static final String[] CATEGORIAS = {"Cantantes", "Cantantes", "Grupos", "Grupos", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Cantantes", "Cantantes", "Actores y actrices", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Películas", "Películas", "Películas"};
+    static final String[] CATEGORIAS = {"Cantantes", "Cantantes", "Grupos", "Grupos", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Cantantes", "Cantantes", "Actores y actrices", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Actores y actrices", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Series", "Series", "Series", "Series", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Películas", "Películas", "Películas", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Películas", "Más temas", "Más temas", "Más temas", "Más temas", "Más temas", "Más temas"};
 
     static final String[][][] NIVELES = {
         {
@@ -250,6 +250,92 @@ final class Preguntas {
             {"¿Qué automóvil es la máquina del tiempo?", "Un DeLorean", "Un Mustang", "Un Volkswagen", "El protagonista es Marty McFly."}
         },
         {
+            {"¿Qué telenovela de 1979 protagonizó?", "Los ricos también lloran", "Teresa", "Marimar", "Se vio en muchos países."},
+            {"¿Quién es su hijo cantante?", "Cristian Castro", "Christian Nodal", "Alejandro Fernández", "Verónica también ha sido cantante y conductora."},
+            {"¿En qué serie de Netflix actuó?", "La casa de las flores", "Club de Cuervos", "Rebelde", "Interpretó a Virginia de la Mora."}
+        },
+        {
+            {"¿Quién es su mamá?", "Verónica Castro", "Lucía Méndez", "Daniela Romo", "Nació en la Ciudad de México en 1974."},
+            {"¿Cuál de estas canciones es suya?", "Azul", "Querida", "La incondicional", "Azul es de sus éxitos más alegres."},
+            {"¿Cuál de estas canciones también es suya?", "Por amarte así", "Tatuajes", "Como la flor", "Empezó a actuar desde niño."}
+        },
+        {
+            {"¿En qué estado nació?", "Sonora", "Jalisco", "Chiapas", "Nació en Caborca en 1999."},
+            {"¿Cuál canción lo dio a conocer?", "Adiós amor", "Amor eterno", "Vete ya", "A su estilo lo llaman mariacheño."},
+            {"¿Con qué cantante se casó en 2024?", "Ángela Aguilar", "Belinda", "Danna Paola", "La boda fue en Morelos."}
+        },
+        {
+            {"¿Quién es su papá?", "Pepe Aguilar", "Vicente Fernández", "Joan Sebastian", "Sus abuelos fueron Antonio Aguilar y Flor Silvestre."},
+            {"¿En qué país nació?", "Estados Unidos", "México", "España", "Nació en Los Ángeles en 2003."},
+            {"¿Cómo se llama su disco de 2018?", "Primero soy mexicana", "Pies descalzos", "Amor prohibido", "Canta música regional mexicana."}
+        },
+        {
+            {"¿Cómo le apodan?", "El Sol de México", "El Príncipe de la Canción", "El Potrillo", "Nació en Puerto Rico en 1970."},
+            {"¿Cuál canción es suya?", "La incondicional", "Azul", "Querida", "También grabó discos de boleros."}
+        },
+        {
+            {"¿Cómo la conocen?", "La Novia de América", "La Reina del Pop", "La Diva de la Banda", "Empezó de niña."},
+            {"¿Cuál telenovela protagonizó?", "Lazos de amor", "Marimar", "Rebelde", "Interpretó a tres hermanas."}
+        },
+        {
+            {"¿Cuál telenovela protagonizó?", "Marimar", "Teresa", "Rubí", "También fue parte de Timbiriche."}
+        },
+        {
+            {"¿En qué país nació?", "Francia", "Argentina", "Italia", "Llegó a México siendo niña."},
+            {"¿Qué telenovela protagonizó en 2010?", "Teresa", "Marimar", "Rosa salvaje", "Actuó junto a Sebastián Rulli."}
+        },
+        {
+            {"¿En qué serie de Disney bailaba?", "Shake It Up", "Zoey 101", "iCarly", "Su personaje era Rocky."},
+            {"¿Qué personaje hace en las películas de Spider-Man?", "MJ", "Gwen", "La tía May", "También actúa en Euphoria."}
+        },
+        {
+            {"¿Qué personaje hizo en Los hechiceros de Waverly Place?", "Alex Russo", "Miley Stewart", "Carly Shay", "También es cantante y empresaria."}
+        },
+        {
+            {"¿Quiénes son los mejores amigos de Carly?", "Sam y Freddie", "Lilly y Oliver", "Cat y Jade", "Hacían un programa por internet."},
+            {"¿Cómo se llama el hermano de Carly?", "Spencer", "Dustin", "Josh", "Spencer es un artista muy creativo."}
+        },
+        {
+            {"¿Cómo se llama la escuela?", "Pacific Coast Academy", "Hollywood Arts", "East High", "La protagonista era Jamie Lynn Spears."},
+            {"¿Cómo se llama el hermano de Zoey?", "Dustin", "Spencer", "Max", "Zoey lo cuidaba en el internado."}
+        },
+        {
+            {"¿Cómo se llama la chica que es Hannah en secreto?", "Miley Stewart", "Alex Russo", "Tori Vega", "La interpretó Miley Cyrus."}
+        },
+        {
+            {"¿Cómo se llama la hermana traviesa?", "Megan", "Carly", "Zoey", "Drake y Josh son hermanastros."}
+        },
+        {
+            {"¿Quién es la protagonista?", "Tori Vega", "Sam Puckett", "Miley Stewart", "La interpretó Victoria Justice."}
+        },
+        {
+            {"¿Dónde trabaja Bob Esponja?", "En el Crustáceo Cascarudo", "En el Balde de Carnada", "En una escuela", "Cocina cangreburgers."}
+        },
+        {
+            {"¿Qué animal es Perry?", "Un ornitorrinco", "Un castor", "Un pato", "Perry es el Agente P."}
+        },
+        {
+            {"¿Qué deporte juega Troy?", "Baloncesto", "Futbol", "Tenis", "Zac Efron interpretó a Troy."}
+        },
+        {
+            {"¿Quién interpretó a Mitchie?", "Demi Lovato", "Selena Gomez", "Miley Cyrus", "También actuaron los Jonas Brothers."}
+        },
+        {
+            {"¿Cómo se llama la hermana de Elsa?", "Anna", "Moana", "Mérida", "Olaf es un muñeco de nieve."}
+        },
+        {
+            {"¿Cómo se llama el niño protagonista?", "Miguel", "Héctor", "Ernesto", "La historia ocurre en Día de Muertos."}
+        },
+        {
+            {"¿Qué joven no recibió un don mágico?", "Mirabel", "Luisa", "Isabela", "La familia Madrigal vive en Colombia."}
+        },
+        {
+            {"¿Qué pez olvida las cosas?", "Dory", "Marlin", "Gill", "Marlin es el papá de Nemo."}
+        },
+        {
+            {"¿Cómo se llama la escuela de magia?", "Hogwarts", "Narnia", "Oz", "Harry tiene una cicatriz en la frente."}
+        },
+        {
             {"¿En qué país nació?", "México", "España", "Colombia", "Nació en la Ciudad de México en 1990."},
             {"¿Qué telenovela juvenil protagonizó?", "Lola, érase una vez", "Rebelde", "Clase 406", "Esa telenovela la dio a conocer."},
             {"¿En cuál de estas películas de Hollywood actuó?", "Baby Driver", "Titanic", "Frozen", "Interpretó a Darling."}
@@ -258,26 +344,6 @@ final class Preguntas {
             {"¿En qué ciudad nació?", "Guadalajara", "Monterrey", "Puebla", "Nació en 1978."},
             {"¿A qué personaje de Coco dio voz?", "Héctor", "Miguel", "Ernesto de la Cruz", "Lo hizo en inglés y en español."},
             {"¿A quién interpretó en Diarios de motocicleta?", "Al Che Guevara", "A Pancho Villa", "A Simón Bolívar", "La película narra un viaje por Sudamérica."}
-        },
-        {
-            {"¿En qué serie interpreta a Rue?", "Euphoria", "Friends", "Merlina", "Ganó premios Emmy por ese papel."},
-            {"¿En qué películas interpreta a MJ?", "Spider-Man", "Batman", "Harry Potter", "Actúa junto a Tom Holland."},
-            {"¿A qué personaje interpreta en Duna?", "Chani", "Leia", "Katniss", "También es cantante."}
-        },
-        {
-            {"¿En qué país nació?", "Francia", "Argentina", "Italia", "Creció en México."},
-            {"¿Qué telenovela protagonizó en 2010?", "Teresa", "Marimar", "Esmeralda", "Fue uno de sus grandes éxitos."},
-            {"¿En qué telenovela juvenil actuó como Vico?", "Rebelde", "Carrusel", "Amigas y rivales", "Vico era alumna del Elite Way School."}
-        },
-        {
-            {"¿Qué telenovela protagonizó de niña?", "Chispita", "Carrusel", "Teresa", "Se transmitió en los años 80."},
-            {"¿En cuál telenovela interpretó a tres hermanas?", "Lazos de amor", "Rubí", "Marimar", "Se estrenó en 1995."},
-            {"¿Cómo le apodan?", "La Novia de América", "La Doña", "La Reina del Tex-Mex", "También es cantante."}
-        },
-        {
-            {"¿Cuál de estas telenovelas protagonizó?", "Marimar", "Teresa", "La usurpadora", "Se estrenó en 1994."},
-            {"¿En qué grupo cantó de joven?", "Timbiriche", "RBD", "Jeans", "Después triunfó como solista."},
-            {"¿Cuál completa su famosa trilogía de Marías?", "María la del barrio", "Simplemente María", "María Isabel", "La primera fue María Mercedes."}
         },
         {
             {"¿Con quién protagonizó María la del barrio?", "Thalía", "Lucero", "Victoria Ruffo", "Se estrenó en 1995."},
@@ -360,16 +426,6 @@ final class Preguntas {
             {"¿Cómo se llama la mano que la acompaña?", "Dedos", "Manitas locas", "Garra", "En inglés se llama Thing."}
         },
         {
-            {"¿Cómo se llama el niño protagonista?", "Miguel", "Héctor", "Marco", "Sueña con ser músico."},
-            {"¿En qué fecha ocurre la historia?", "Día de Muertos", "Navidad", "Año Nuevo", "Ganó dos premios Óscar."},
-            {"¿Quién es Dante?", "Un perro xoloitzcuintle", "Un gato", "Un burro", "Acompaña a Miguel en su viaje."}
-        },
-        {
-            {"¿Quién tiene poderes de hielo?", "Elsa", "Anna", "Olaf", "Su hermana es Anna."},
-            {"¿Qué es Olaf?", "Un muñeco de nieve", "Un reno", "Un trol", "Le gustan los abrazos calientitos."},
-            {"¿Cómo se llama el reno?", "Sven", "Kristoff", "Hans", "Es el mejor amigo de Kristoff."}
-        },
-        {
             {"¿Quién la dirigió?", "Steven Spielberg", "George Lucas", "James Cameron", "Se estrenó en 1982."},
             {"¿Cómo se llama el niño que lo cuida?", "Elliott", "Marty", "Kevin", "Su hermanita es Gertie."},
             {"¿Qué quiere hacer E.T.?", "Llamar a casa", "Ir a la escuela", "Aprender a nadar", "Su dedo se ilumina."}
@@ -393,6 +449,29 @@ final class Preguntas {
             {"¿La vida de qué cantante cuenta?", "Ritchie Valens", "Elvis Presley", "Buddy Holly", "Se estrenó en 1987."},
             {"¿Quién lo interpreta?", "Lou Diamond Phillips", "Antonio Banderas", "John Travolta", "Fue un papel muy recordado."},
             {"¿Qué grupo interpretó la música?", "Los Lobos", "Queen", "Caifanes", "Su versión de La Bamba fue un gran éxito."}
+        },
+        {
+            {"¿Cuál es la capital de Jalisco?", "Guadalajara", "Zapopan", "Tepic", "Es cuna del mariachi moderno."},
+            {"¿Cuál es el océano más grande?", "Pacífico", "Atlántico", "Índico", "Baña las costas de México."}
+        },
+        {
+            {"¿En qué año empezó la Independencia?", "1810", "1910", "1821", "Terminó en 1821."},
+            {"¿En qué año empezó la Revolución?", "1910", "1810", "1857", "Se conmemora el 20 de noviembre."}
+        },
+        {
+            {"¿Qué planeta es llamado el planeta rojo?", "Marte", "Venus", "Júpiter", "Su color se debe al óxido de hierro."},
+            {"¿Qué órgano bombea la sangre?", "El corazón", "El pulmón", "El hígado", "Late miles de veces al día."}
+        },
+        {
+            {"¿Cuál es el animal más grande?", "La ballena azul", "El elefante", "La jirafa", "Su corazón es enorme."},
+            {"¿Qué mamífero puede volar?", "El murciélago", "La ardilla", "El avestruz", "Muchos se orientan con ecos."}
+        },
+        {
+            {"¿Cuántos jugadores por equipo inician un partido de futbol?", "11", "9", "7", "Uno de ellos es el portero."}
+        },
+        {
+            {"¿De qué país es el tango?", "De Argentina y Uruguay", "De Cuba", "De España", "Se baila en pareja."},
+            {"¿Qué instrumento grave destaca en la banda sinaloense?", "La tuba", "El arpa", "El violín", "La tambora también es esencial."}
         }
     };
 }

@@ -14,6 +14,13 @@ import android.os.Vibrator;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
+import android.widget.EditText;
+import android.graphics.Color;
+import android.speech.tts.TextToSpeech;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Random;
+import java.util.Set;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -51,8 +58,16 @@ public class MainActivity extends Activity {
     private boolean enPregunta;
     private boolean conEfectos = true, conVibracion = true;
     private int racha, mejorRacha;
+    private boolean comodin = true; // uno por partida
     private SharedPreferences ajustes;
     private final Efectos efectos = new Efectos();
+    private String[][] ronda;
+    private String titulo;
+    private int dificultad = 1;
+    private boolean dos, letraGrande, contraste, pistaLibre = true, cambioLibre = true;
+    private final int[] marcador = new int[2];
+    private float volumen = 0.18f;
+    private TextToSpeech voz;
 
     @Override
     protected void onCreate(Bundle estado) {
@@ -66,6 +81,9 @@ public class MainActivity extends Activity {
         melodia = prepararMusica();
         ajustes = getSharedPreferences("voces", MODE_PRIVATE);
         mejorRacha = ajustes.getInt("mejorRacha", 0);
+        voz = new TextToSpeech(this, estadoVoz -> {
+            if (estadoVoz == TextToSpeech.SUCCESS) voz.setLanguage(new Locale("es", "MX"));
+        });
         inicio();
     }
 
@@ -87,6 +105,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         if (tonos != null) tonos.release();
         efectos.liberar();
+        if (voz != null) voz.shutdown();
         if (melodia != null) melodia.release();
         super.onDestroy();
     }
@@ -94,6 +113,40 @@ public class MainActivity extends Activity {
     private void inicio() {
         nuevaPantalla("Voces Famosas. Tu mejor racha es de " + mejorRacha + ".");
         boton("Jugar", v -> categorias());
+        if (ajustes.contains("artista")) boton("Continuar partida", v -> {
+            int guardadoNivel = ajustes.getInt("nivel", 0);
+            int guardadoPuntos = ajustes.getInt("puntos", 0);
+            preparar(ajustes.getInt("artista", 0));
+            nivel = Math.min(guardadoNivel, ronda.length - 1);
+            puntos = guardadoPuntos;
+            dos = false;
+            pregunta();
+        });
+        boton("Reto del día", v -> reto());
+        boton("Dificultad: " + new String[]{"fácil", "normal", "difícil"}[dificultad], v -> {
+            dificultad = (dificultad + 1) % 3;
+            inicio();
+        });
+        boton(dos ? "Jugadores: dos, por turnos" : "Jugadores: uno", v -> {
+            dos = !dos;
+            inicio();
+        });
+        boton("Álbum de sorpresas y récords", v -> album());
+        boton("Mis preguntas", v -> propias());
+        boton("Cómo jugar", v -> tutorial());
+        boton("Volumen de la música: " + (volumen < 0.1f ? "bajo" : volumen < 0.3f ? "medio" : "alto"), v -> {
+            volumen = volumen < 0.1f ? 0.18f : volumen < 0.3f ? 0.35f : 0.08f;
+            if (melodia != null) melodia.setVolume(volumen, volumen);
+            inicio();
+        });
+        boton(letraGrande ? "Letra extra grande: sí" : "Letra extra grande: no", v -> {
+            letraGrande = !letraGrande;
+            inicio();
+        });
+        boton(contraste ? "Alto contraste: sí" : "Alto contraste: no", v -> {
+            contraste = !contraste;
+            inicio();
+        });
         boton(conEfectos ? "Efectos de sonido: activados" : "Efectos de sonido: desactivados", v -> {
             conEfectos = !conEfectos;
             inicio();
@@ -120,18 +173,20 @@ public class MainActivity extends Activity {
 
     private void categorias() {
         nuevaPantalla("Elige una categoría.");
-        for (String c : new String[]{"Cantantes", "Actores y actrices", "Grupos", "Series", "Películas"}) {
+        for (String c : new String[]{"Cantantes", "Actores y actrices", "Grupos", "Series", "Películas", "Más temas"}) {
             boton(c, v -> {
                 categoria = c;
                 lista();
             });
         }
+        boton("Girar la ruleta: todas las categorías", v -> ruleta(null));
         boton("Volver al inicio", v -> inicio());
         botonSalir(this::categorias);
     }
 
     private void lista() {
         nuevaPantalla(categoria + ". Elige uno.");
+        boton("Girar la ruleta de esta categoría", v -> ruleta(categoria));
         for (int i = 0; i < Preguntas.NOMBRES.length; i++) {
             if (!Preguntas.CATEGORIAS[i].equals(categoria)) continue;
             final int elegido = i;
@@ -141,11 +196,145 @@ public class MainActivity extends Activity {
         botonSalir(this::lista);
     }
 
+    private void ruleta(String soloCategoria) {
+        List<Integer> posibles = new ArrayList<>();
+        for (int i = 0; i < Preguntas.NOMBRES.length; i++) {
+            if (soloCategoria == null || Preguntas.CATEGORIAS[i].equals(soloCategoria)) posibles.add(i);
+        }
+        Collections.shuffle(posibles);
+        final int elegido = posibles.get(0);
+        nuevaPantalla("Girando la ruleta.");
+        if (conEfectos) efectos.tocar(Efectos.RULETA);
+        final LinearLayout estaPantalla = pantalla;
+        estaPantalla.postDelayed(() -> {
+            if (pantalla != estaPantalla) return; // ya cambió de pantalla
+            categoria = Preguntas.CATEGORIAS[elegido];
+            nuevaPantalla("La ruleta eligió: " + Preguntas.NOMBRES[elegido] + ", de " + categoria + ".");
+            boton("Jugar", v -> empezar(elegido));
+            boton("Girar otra vez", v -> ruleta(soloCategoria));
+            boton("Elegir yo", v -> categorias());
+        }, 2500);
+    }
+
     private void empezar(int elegido) {
+        preparar(elegido);
+        pregunta();
+    }
+
+    private void preparar(int elegido) {
+        comodin = pistaLibre = cambioLibre = true;
+        marcador[0] = marcador[1] = 0;
+        ronda = Preguntas.NIVELES[elegido].clone();
+        titulo = Preguntas.NOMBRES[elegido];
+        if (conEfectos) efectos.tocar(Efectos.INICIO);
         cantante = elegido;
         nivel = 0;
         puntos = 0;
+    }
+
+    private void jugarLista(String nombre, List<String[]> lista) {
+        preparar(0);
+        cantante = -1;
+        titulo = nombre;
+        ronda = lista.toArray(new String[0][]);
         pregunta();
+    }
+
+    private void reto() {
+        List<String[]> todas = new ArrayList<>();
+        for (String[][] grupo : Preguntas.NIVELES) todas.addAll(Arrays.asList(grupo));
+        Collections.shuffle(todas, new Random(System.currentTimeMillis() / 86400000L));
+        jugarLista("el reto del día", todas.subList(0, 5));
+    }
+
+    private void album() {
+        Set<String> guardadas = ajustes.getStringSet("album", new HashSet<>());
+        nuevaPantalla("Tu mejor racha: " + mejorRacha + ". Rondas terminadas: "
+                + ajustes.getInt("rondas", 0) + ". Sorpresas guardadas: " + guardadas.size() + ".");
+        boton("Volver al inicio", v -> inicio());
+        for (String g : guardadas) texto(g);
+    }
+
+    private void tutorial() {
+        nuevaPantalla("Cómo jugar.");
+        texto("Elige una categoría y un artista, o gira la ruleta. Escucha la pregunta y toca dos veces la respuesta. "
+                + "Cada acierto te da una sorpresa. Tienes comodines para quitar una respuesta, pedir pista o cambiar la pregunta. "
+                + "En dos jugadores se turnan el mismo teléfono.");
+        boton("Volver al inicio", v -> inicio());
+    }
+
+    private void propias() {
+        nuevaPantalla("Mis preguntas.");
+        final EditText[] campos = new EditText[4];
+        String[] pistas = {"Escribe la pregunta", "Respuesta correcta", "Respuesta incorrecta uno", "Respuesta incorrecta dos"};
+        for (int i = 0; i < 4; i++) {
+            campos[i] = new EditText(this);
+            campos[i].setHint(pistas[i]);
+            if (contraste) {
+                campos[i].setTextColor(Color.YELLOW);
+                campos[i].setHintTextColor(Color.WHITE);
+            }
+            pantalla.addView(campos[i]);
+        }
+        boton("Guardar pregunta", v -> {
+            JSONArray nueva = new JSONArray();
+            for (EditText c : campos) {
+                String t = c.getText().toString().trim();
+                if (t.isEmpty()) {
+                    c.announceForAccessibility("Faltan campos por llenar.");
+                    return;
+                }
+                nueva.put(t);
+            }
+            JSONArray todas = guardadas();
+            todas.put(nueva);
+            ajustes.edit().putString("propias", todas.toString()).apply();
+            propias();
+            pantalla.announceForAccessibility("Pregunta guardada.");
+        });
+        boton("Jugar mis preguntas", v -> {
+            List<String[]> lista = new ArrayList<>();
+            JSONArray todas = guardadas();
+            for (int i = 0; i < todas.length(); i++) {
+                JSONArray q = todas.optJSONArray(i);
+                lista.add(new String[]{q.optString(0), q.optString(1), q.optString(2), q.optString(3), "Esta pregunta la creaste tú."});
+            }
+            if (lista.isEmpty()) pantalla.announceForAccessibility("Todavía no hay preguntas guardadas.");
+            else jugarLista("tus preguntas", lista);
+        });
+        boton("Volver al inicio", v -> inicio());
+    }
+
+    private JSONArray guardadas() {
+        try {
+            return new JSONArray(ajustes.getString("propias", "[]"));
+        } catch (Exception e) {
+            return new JSONArray();
+        }
+    }
+
+    // Voz del teléfono (no es la voz real del artista)
+    private void hablar() {
+        if (voz == null) return;
+        boolean mujer = Arrays.asList("Selena", "Jenni Rivera", "Paulina Goto", "Shakira", "Victoria Ruffo",
+                "Alejandra Guzmán", "Gloria Trevi", "Dulce María", "Ana Gabriel", "Whitney Houston", "Florinda Meza",
+                "María Antonieta de las Nieves", "Verónica Castro", "Ángela Aguilar", "Lucero", "Thalía",
+                "Angelique Boyer", "Zendaya", "Selena Gomez").contains(titulo);
+        String frase = titulo.equals("Chespirito") ? "¡No contaban con mi astucia!"
+                : titulo.equals("El Chavo del 8") ? "Fue sin querer queriendo."
+                : "Hola, esta ronda es sobre " + titulo + ". ¡Mucha suerte!";
+        voz.setPitch(mujer ? 1.35f : 0.8f);
+        voz.speak(frase, TextToSpeech.QUEUE_FLUSH, null, "frase");
+    }
+
+    private TextView texto(String contenido) {
+        TextView t = new TextView(this);
+        t.setText(contenido);
+        t.setTextSize(letraGrande ? 30 : 22);
+        t.setFocusable(true);
+        if (contraste) t.setTextColor(Color.YELLOW);
+        pantalla.addView(t);
+        return t;
     }
 
     private void botonSalir(Runnable regresar) {
@@ -157,14 +346,48 @@ public class MainActivity extends Activity {
     }
 
     private void pregunta() {
-        final String[] n = Preguntas.NIVELES[cantante][nivel];
-        nuevaPantalla("Nivel " + (nivel + 1) + " de " + Preguntas.NIVELES[cantante].length + ". " + n[0]);
+        final String[] n = ronda[nivel];
+        if (cantante >= 0 && !dos) ajustes.edit().putInt("artista", cantante)
+                .putInt("nivel", nivel).putInt("puntos", puntos).apply();
+        nuevaPantalla((dos ? "Turno del jugador " + (nivel % 2 + 1) + ". " : "")
+                + "Nivel " + (nivel + 1) + " de " + ronda.length + ". " + n[0]);
         List<String> opciones = new ArrayList<>(Arrays.asList(n[1], n[2], n[3]));
+        if (dificultad == 0) opciones.remove(n[3]);
         Collections.shuffle(opciones);
+        final List<Button> incorrectas = new ArrayList<>();
         for (String opcion : opciones) {
-            boton(opcion, v -> {
+            Button b = boton(opcion, v -> {
                 if (opcion.equals(n[1])) acierto(n[4]);
                 else fallo();
+            });
+            if (!opcion.equals(n[1])) incorrectas.add(b);
+        }
+        if (cantante >= 0) boton("Escuchar una frase", v -> hablar());
+        if (pistaLibre && dificultad < 2) boton("Comodín: pista", v -> {
+            pistaLibre = false;
+            v.setEnabled(false);
+            v.announceForAccessibility("La respuesta empieza con " + n[1].substring(0, 1));
+            ((Button) v).setText("Pista: empieza con " + n[1].substring(0, 1));
+        });
+        if (cambioLibre && cantante >= 0 && dificultad < 2) boton("Comodín: cambiar pregunta", v -> {
+            List<String[]> otras = new ArrayList<>();
+            for (int i = 0; i < Preguntas.NIVELES.length; i++)
+                if (i != cantante && Preguntas.CATEGORIAS[i].equals(Preguntas.CATEGORIAS[cantante]))
+                    for (String[] q : Preguntas.NIVELES[i])
+                        if (q[0].length() > 0 && !q[0].startsWith("¿En qué estado nació") && !q[0].startsWith("¿En qué ciudad nació?")
+                                && !q[0].startsWith("¿Cuál") && !q[0].startsWith("¿Cómo le")) otras.add(q);
+            if (otras.isEmpty()) return;
+            cambioLibre = false;
+            ronda[nivel] = otras.get(new Random().nextInt(otras.size()));
+            pregunta();
+        });
+        if (comodin && dificultad == 1) {
+            boton("Comodín: quitar una respuesta incorrecta", v -> {
+                comodin = false;
+                Collections.shuffle(incorrectas);
+                pantalla.removeView(incorrectas.get(0));
+                pantalla.removeView(v);
+                pantalla.announceForAccessibility("Se quitó una respuesta incorrecta. Quedan dos.");
             });
         }
         boton("Repetir la pregunta", v -> {
@@ -177,17 +400,26 @@ public class MainActivity extends Activity {
         });
         boton("Volver a las categorías", v -> categorias());
         boton("Volver al inicio", v -> inicio());
+        if (segundos > 0) boton("Pausar el tiempo", v -> {
+            detenerReloj();
+            enPregunta = false;
+            v.setEnabled(false);
+            v.announceForAccessibility("Tiempo en pausa. Puedes responder cuando quieras.");
+        });
+        botonSalir(this::pregunta);
         enPregunta = true;
         iniciarReloj();
     }
 
     private void iniciarReloj() {
         if (segundos == 0) return;
+        final int limite = dificultad == 2 ? Math.min(segundos, 30) : segundos;
         final TextView tiempo = new TextView(this);
+        if (contraste) tiempo.setTextColor(Color.YELLOW);
         tiempo.setTextSize(24);
-        tiempo.setText("Tienes " + segundos + " segundos.");
+        tiempo.setText("Tienes " + limite + " segundos.");
         pantalla.addView(tiempo, 1);
-        reloj = new CountDownTimer(segundos * 1000L, 1000) {
+        reloj = new CountDownTimer(limite * 1000L, 1000) {
             private boolean avisado;
 
             @Override
@@ -196,7 +428,7 @@ public class MainActivity extends Activity {
                 tiempo.setText("Quedan " + s + " segundos.");
                 if (s <= 10 && !avisado) {
                     avisado = true;
-                    sonar(ToneGenerator.TONE_PROP_BEEP2, 300);
+                    if (conEfectos) efectos.tocar(Efectos.TIEMPO);
                     tiempo.announceForAccessibility("Quedan 10 segundos");
                 }
             }
@@ -236,7 +468,7 @@ public class MainActivity extends Activity {
             MediaPlayer reproductor = new MediaPlayer();
             reproductor.setDataSource(archivo.getAbsolutePath());
             reproductor.setLooping(true);
-            reproductor.setVolume(0.18f, 0.18f);
+            reproductor.setVolume(volumen, volumen);
             reproductor.prepare();
             return reproductor;
         } catch (Exception e) {
@@ -246,17 +478,19 @@ public class MainActivity extends Activity {
 
     private void acierto(String sorpresa) {
         puntos++;
+        if (dos) marcador[nivel % 2]++;
+        Set<String> nuevas = new HashSet<>(ajustes.getStringSet("album", new HashSet<>()));
+        nuevas.add(titulo + ": " + sorpresa);
+        ajustes.edit().putStringSet("album", nuevas).apply();
         racha++;
         if (racha > mejorRacha) {
             mejorRacha = racha;
             ajustes.edit().putInt("mejorRacha", mejorRacha).apply();
         }
-        avisar(Efectos.ACIERTO, new long[]{0, 80, 100, 80});
+        avisar(racha % 5 == 0 ? Efectos.APLAUSO : Efectos.ACIERTO, new long[]{0, 80, 100, 80});
         nuevaPantalla("¡Correcto! Llevas " + racha + " seguidas. Tu sorpresa: " + sorpresa);
         boton("Continuar", v -> {
-            nivel++;
-            if (nivel < Preguntas.NIVELES[cantante].length) pregunta();
-            else fin();
+            siguiente();
         });
     }
 
@@ -264,13 +498,29 @@ public class MainActivity extends Activity {
         racha = 0;
         avisar(Efectos.FALLO, new long[]{0, 500});
         nuevaPantalla("Casi. Inténtalo otra vez.");
-        boton("Volver a la pregunta", v -> pregunta());
+        boton(dos ? "Turno del otro jugador" : "Volver a la pregunta", v -> {
+            if (dos) siguiente();
+            else pregunta();
+        });
+    }
+
+    private void siguiente() {
+        nivel++;
+        if (nivel < ronda.length) pregunta();
+        else fin();
     }
 
     private void fin() {
+        ajustes.edit().remove("artista").putInt("rondas", ajustes.getInt("rondas", 0) + 1).apply();
+        final String resultado = dos
+                ? "Jugador 1: " + marcador[0] + " puntos. Jugador 2: " + marcador[1] + " puntos."
+                : "Descubriste " + puntos + " sorpresas de " + titulo + ".";
         avisar(Efectos.VICTORIA, new long[]{0, 100, 100, 100, 100, 400});
-        nuevaPantalla("¡Terminaste! Descubriste " + puntos + " sorpresas de " + Preguntas.NOMBRES[cantante] + ".");
-        boton("Jugar otra vez", v -> empezar(cantante));
+        nuevaPantalla("¡Terminaste! " + resultado);
+        boton("Compartir resultado", v -> startActivity(Intent.createChooser(
+                new Intent(Intent.ACTION_SEND).setType("text/plain")
+                        .putExtra(Intent.EXTRA_TEXT, "Jugué Voces Famosas. " + resultado), "Compartir")));
+        if (cantante >= 0) boton("Jugar otra vez", v -> empezar(cantante));
         boton("Volver a las categorías", v -> categorias());
         boton("Volver al inicio", v -> inicio());
         botonSalir(this::fin);
@@ -381,6 +631,11 @@ public class MainActivity extends Activity {
         texto.setTextSize(28);
         texto.setFocusable(true);
         texto.setAccessibilityHeading(true);
+        if (letraGrande) texto.setTextSize(36);
+        if (contraste) {
+            texto.setTextColor(Color.YELLOW);
+            desplazamiento.setBackgroundColor(Color.BLACK);
+        }
         pantalla.addView(texto);
         setContentView(desplazamiento);
 
@@ -389,13 +644,18 @@ public class MainActivity extends Activity {
                 AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null), 300);
     }
 
-    private void boton(String texto, View.OnClickListener accion) {
+    private Button boton(String texto, View.OnClickListener accion) {
         Button b = new Button(this);
         b.setText(texto);
-        b.setTextSize(24);
+        b.setTextSize(letraGrande ? 32 : 24);
+        if (contraste) {
+            b.setTextColor(Color.YELLOW);
+            b.setBackgroundColor(Color.BLACK);
+        }
         b.setAllCaps(false);
         b.setMinHeight(180);
         b.setOnClickListener(accion);
         pantalla.addView(b);
+        return b;
     }
 }
