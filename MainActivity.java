@@ -112,6 +112,7 @@ public class MainActivity extends Activity {
 
     private void inicio() {
         nuevaPantalla("Voces Famosas. Tu mejor racha es de " + mejorRacha + ".");
+        anfitrion("¡Hola! Soy Rulo, tu anfitrión.");
         boton("Jugar", v -> categorias());
         if (ajustes.contains("artista")) boton("Continuar partida", v -> {
             int guardadoNivel = ajustes.getInt("nivel", 0);
@@ -351,6 +352,7 @@ public class MainActivity extends Activity {
                 .putInt("nivel", nivel).putInt("puntos", puntos).apply();
         nuevaPantalla((dos ? "Turno del jugador " + (nivel % 2 + 1) + ". " : "")
                 + "Nivel " + (nivel + 1) + " de " + ronda.length + ". " + n[0]);
+        anfitrion("Rulo pregunta: " + n[0]);
         List<String> opciones = new ArrayList<>(Arrays.asList(n[1], n[2], n[3]));
         if (dificultad == 0) opciones.remove(n[3]);
         Collections.shuffle(opciones);
@@ -642,6 +644,47 @@ public class MainActivity extends Activity {
         // Lleva el foco del lector de pantalla al mensaje nuevo
         texto.postDelayed(() -> texto.performAccessibilityAction(
                 AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null), 300);
+    }
+
+    // Anfitrión dibujado; mueve la boca mientras presenta la pregunta
+    private void anfitrion(String frase) {
+        final long inicio = System.currentTimeMillis();
+        View dibujo = new View(this) {
+            final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            private void ovalo(android.graphics.Canvas c, int color, float x, float y, float rx, float ry) {
+                p.setColor(color); c.drawOval(x - rx, y - ry, x + rx, y + ry, p);
+            }
+            @Override protected void onDraw(android.graphics.Canvas c) {
+                float e = getHeight() / 300f;
+                c.translate(getWidth() / 2f - 150 * e, 0);
+                c.scale(e, e);
+                p.setColor(0xFF7B1FA2); c.drawRoundRect(75, 180, 225, 330, 50, 50, p);
+                ovalo(c, 0xFF4E342E, 150, 92, 72, 76);
+                ovalo(c, 0xFFE0AC69, 150, 108, 60, 68);
+                ovalo(c, Color.WHITE, 126, 95, 13, 10); ovalo(c, Color.WHITE, 174, 95, 13, 10);
+                ovalo(c, Color.BLACK, 126, 95, 6, 6); ovalo(c, Color.BLACK, 174, 95, 6, 6);
+                long t = System.currentTimeMillis() - inicio;
+                boolean habla = t < 2500;
+                ovalo(c, 0xFF8E0000, 150, 140, 22, habla && (t / 180) % 2 == 0 ? 15 : 5);
+                ovalo(c, 0xFFFFD54F, 132, 192, 18, 11); ovalo(c, 0xFFFFD54F, 168, 192, 18, 11);
+                ovalo(c, 0xFFFFD54F, 150, 192, 8, 8);
+                ovalo(c, Color.DKGRAY, 240, 190, 18, 22);
+                p.setColor(Color.DKGRAY); c.drawRect(234, 205, 246, 270, p);
+                ovalo(c, 0xFFE0AC69, 240, 240, 17, 17);
+                if (habla) postInvalidateDelayed(90);
+            }
+        };
+        dibujo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        pantalla.addView(dibujo, new LinearLayout.LayoutParams(-1, 420));
+        TextView globo = new TextView(this);
+        globo.setText(frase);
+        globo.setTextSize(letraGrande ? 30 : 22);
+        globo.setTextColor(contraste ? Color.YELLOW : Color.BLACK);
+        globo.setBackgroundColor(contraste ? Color.BLACK : 0xFFFFF3C4);
+        globo.setPadding(32, 24, 32, 24);
+        // El lector ya lee la pregunta en el título: no repetirla
+        globo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        pantalla.addView(globo);
     }
 
     private Button boton(String texto, View.OnClickListener accion) {

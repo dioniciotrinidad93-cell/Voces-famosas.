@@ -1,9 +1,9 @@
 package com.karime.voces;
 
 final class Preguntas {
-    static final String[] NOMBRES = {"Carlos Rivera", "Paulina Goto", "Calibre 50", "Banda MS", "Juan Gabriel", "Selena", "Shakira", "Joan Sebastian", "Valentín Elizalde", "Chalino Sánchez", "Jenni Rivera", "Sebastián Rulli", "Victoria Ruffo", "Eugenio Derbez", "Alejandra Guzmán", "Gloria Trevi", "Brad Pitt", "Dulce María", "Michael Jackson", "Vicente Fernández", "Pedro Infante", "Ana Gabriel", "Elvis Presley", "Whitney Houston", "José José", "Chespirito", "Florinda Meza", "Rubén Aguirre", "María Antonieta de las Nieves", "Cantinflas", "Tin Tan", "Timbiriche", "Maná", "Los Bukis", "Caifanes", "Bon Jovi", "Guns N' Roses", "Backstreet Boys", "New Kids on the Block", "El Chavo del 8", "Friends", "Los Simpson", "Titanic", "El Rey León", "Toy Story", "Volver al futuro", "Verónica Castro", "Cristian Castro", "Christian Nodal", "Ángela Aguilar", "Luis Miguel", "Lucero", "Thalía", "Angelique Boyer", "Zendaya", "Selena Gomez", "iCarly", "Zoey 101", "Hannah Montana", "Drake y Josh", "Victorious", "Bob Esponja", "Phineas y Ferb", "High School Musical", "Camp Rock", "Frozen", "Coco", "Encanto", "Buscando a Nemo", "Harry Potter", "Eiza González", "Gael García Bernal", "Fernando Colunga", "Tom Hanks", "Arnold Schwarzenegger", "RBD", "Los Temerarios", "Bronco", "Los Tigres del Norte", "Grupo Firme", "Queen", "Café Tacvba", "La familia P. Luche", "Betty la fea", "Alf", "Stranger Things", "La casa de papel", "Merlina", "E.T. el extraterrestre", "Jurassic Park", "Mi pobre angelito", "Ghost, la sombra del amor", "La Bamba", "Geografía", "Historia de México", "Ciencia", "Animales", "Deportes", "Géneros musicales"};
+    static final String[] NOMBRES = {"Carlos Rivera", "Paulina Goto", "Calibre 50", "Banda MS", "Juan Gabriel", "Selena", "Shakira", "Joan Sebastian", "Valentín Elizalde", "Chalino Sánchez", "Jenni Rivera", "Sebastián Rulli", "Victoria Ruffo", "Eugenio Derbez", "Alejandra Guzmán", "Gloria Trevi", "Brad Pitt", "Dulce María", "Michael Jackson", "Vicente Fernández", "Pedro Infante", "Ana Gabriel", "Elvis Presley", "Whitney Houston", "José José", "Chespirito", "Florinda Meza", "Rubén Aguirre", "María Antonieta de las Nieves", "Cantinflas", "Tin Tan", "Timbiriche", "Maná", "Los Bukis", "Caifanes", "Bon Jovi", "Guns N' Roses", "Backstreet Boys", "New Kids on the Block", "El Chavo del 8", "Friends", "Los Simpson", "Titanic", "El Rey León", "Toy Story", "Volver al futuro", "Verónica Castro", "Cristian Castro", "Christian Nodal", "Ángela Aguilar", "Luis Miguel", "Lucero", "Thalía", "Angelique Boyer", "Zendaya", "Selena Gomez", "iCarly", "Zoey 101", "Hannah Montana", "Drake y Josh", "Victorious", "Bob Esponja", "Phineas y Ferb", "High School Musical", "Camp Rock", "Frozen", "Coco", "Encanto", "Buscando a Nemo", "Harry Potter", "Eiza González", "Gael García Bernal", "Fernando Colunga", "Tom Hanks", "Arnold Schwarzenegger", "RBD", "Los Temerarios", "Bronco", "Los Tigres del Norte", "Grupo Firme", "Queen", "Café Tacvba", "La familia P. Luche", "Betty la fea", "Alf", "Stranger Things", "La casa de papel", "Merlina", "E.T. el extraterrestre", "Jurassic Park", "Mi pobre angelito", "Ghost, la sombra del amor", "La Bamba", "Geografía", "Historia de México", "Ciencia", "Animales", "Deportes", "Géneros musicales", "Medicina"};
 
-    static final String[] CATEGORIAS = {"Cantantes", "Cantantes", "Grupos", "Grupos", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Cantantes", "Cantantes", "Actores y actrices", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Actores y actrices", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Series", "Series", "Series", "Series", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Películas", "Películas", "Películas", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Películas", "Más temas", "Más temas", "Más temas", "Más temas", "Más temas", "Más temas"};
+    static final String[] CATEGORIAS = {"Cantantes", "Cantantes", "Grupos", "Grupos", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Cantantes", "Cantantes", "Actores y actrices", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Actores y actrices", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Cantantes", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Series", "Series", "Series", "Series", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Películas", "Películas", "Películas", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Actores y actrices", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Grupos", "Series", "Series", "Series", "Series", "Series", "Series", "Películas", "Películas", "Películas", "Películas", "Películas", "Más temas", "Más temas", "Más temas", "Más temas", "Más temas", "Más temas", "Más temas"};
 
     static final String[][][] NIVELES = {
         {
@@ -472,6 +472,72 @@ final class Preguntas {
         {
             {"¿De qué país es el tango?", "De Argentina y Uruguay", "De Cuba", "De España", "Se baila en pareja."},
             {"¿Qué instrumento grave destaca en la banda sinaloense?", "La tuba", "El arpa", "El violín", "La tambora también es esencial."}
-        }
+        },
+        {}
     };
+
+    private static final String[] MEDICINA = {
+        "¿Qué estudia la oftalmología?|Los ojos y la visión|Los oídos|Los huesos|Revisa la retina.",
+        "¿De qué se ocupa la ginecología?|Del aparato reproductor femenino|De la piel|De los pulmones|Incluye útero y ovarios.",
+        "¿Qué hace un neurocirujano?|Opera cerebro, médula y nervios|Trata problemas mentales con terapia|Opera solo el corazón|Trabaja en quirófano.",
+        "¿Qué órgano atiende principalmente la nefrología?|El riñón|El hígado|El páncreas|Filtra la sangre.",
+        "¿En qué se diferencia la urología de la nefrología?|La urología opera las vías urinarias|La urología atiende solo niños|La nefrología opera huesos|Una es quirúrgica.",
+        "¿Qué especialidad trata las hormonas y la diabetes?|Endocrinología|Hematología|Reumatología|Estudia las glándulas.",
+        "¿Qué estudia la hematología?|La sangre y sus enfermedades|El hígado|Las alergias|Piensa en la anemia.",
+        "¿Qué especialista trata la artritis y el lupus?|Reumatólogo|Neumólogo|Proctólogo|Atiende articulaciones y autoinmunidad.",
+        "¿Qué hace un otorrinolaringólogo?|Atiende oído, nariz y garganta|Atiende los dientes|Atiende el estómago|Su nombre es muy largo.",
+        "¿Qué estudia la geriatría?|La salud de las personas mayores|La salud de los recién nacidos|Las enfermedades genéticas|Acompaña el envejecimiento.",
+        "¿Quién interpreta biopsias para dar un diagnóstico?|El patólogo|El fisiatra|El anestesiólogo|Usa el microscopio.",
+        "¿Qué especialidad atiende el colon, recto y ano?|Coloproctología|Angiología|Nefrología|Es parte del aparato digestivo.",
+        "¿Qué estudia la angiología?|Los vasos sanguíneos y linfáticos|Los músculos|Los pulmones|Incluye las várices.",
+        "¿Qué hace un anestesiólogo durante una cirugía?|Controla el dolor y los signos vitales|Analiza tumores|Coloca prótesis dentales|Vigila al paciente dormido.",
+        "¿En qué se enfoca la medicina de rehabilitación o fisiatría?|En recuperar la función y la autonomía|En operar fracturas|En revelar radiografías|Usa terapias."
+    };
+    private static final String[] CIENCIA = {
+        "¿Cuál es el símbolo químico del potasio?|K|P|Po|Viene del latín kalium.",
+        "¿Qué orgánulo produce la mayor parte del ATP?|La mitocondria|El ribosoma|El aparato de Golgi|Es la central de energía.",
+        "¿Qué gas es el más abundante en la atmósfera?|Nitrógeno|Oxígeno|Dióxido de carbono|Ronda el 78 por ciento.",
+        "¿Cuál es la unidad de resistencia eléctrica?|Ohmio|Voltio|Amperio|Se escribe con omega.",
+        "¿Quién formuló la teoría de la relatividad general?|Albert Einstein|Isaac Newton|Niels Bohr|Se publicó en 1915.",
+        "¿Qué partícula del átomo no tiene carga?|Neutrón|Protón|Electrón|Está en el núcleo.",
+        "¿Cuál es el número atómico del carbono?|6|12|8|Cuenta sus protones.",
+        "¿Qué científica descubrió el polonio y el radio junto a su esposo?|Marie Curie|Rosalind Franklin|Lise Meitner|Ganó dos premios Nobel.",
+        "¿Qué planeta tiene el día más largo en rotación?|Venus|Júpiter|Mercurio|Gira al revés.",
+        "¿Qué molécula guarda la información genética humana?|ADN|ATP|Hemoglobina|Tiene doble hélice.",
+        "¿Cómo se llama el paso de sólido a gas sin ser líquido?|Sublimación|Condensación|Fusión|Lo hace el hielo seco.",
+        "¿Cuál es el pH neutro del agua pura a 25 grados?|7|0|14|Está a la mitad.",
+        "¿Qué instrumento mide la presión atmosférica?|Barómetro|Higrómetro|Anemómetro|Ayuda a prever el clima.",
+        "¿Cuál es el metal líquido a temperatura ambiente?|Mercurio|Plomo|Aluminio|Se usó en termómetros.",
+        "¿Qué tipo de célula no tiene núcleo definido?|Procariota|Eucariota|Neurona|Las bacterias lo son."
+    };
+    private static final String[] ANIMALES = {
+        "¿Cuántos corazones tiene un pulpo?|Tres|Uno|Ocho|Dos sirven a las branquias.",
+        "¿Cuál es el único mamífero con escamas grandes?|El pangolín|El armadillo|El erizo|Se enrolla como bola.",
+        "¿Cuál de estos mamíferos pone huevos?|El ornitorrinco|El delfín|El koala|Tiene pico.",
+        "¿Cuál es el animal terrestre más veloz en carreras cortas?|El guepardo|El león|El antílope|Es un felino manchado.",
+        "¿Qué animal es un anfibio mexicano que regenera sus patas?|El ajolote|La iguana|El camaleón|Vive en Xochimilco.",
+        "¿Cuál es el ave viva más grande?|El avestruz|El cóndor|El albatros|No vuela.",
+        "¿Qué es un tiburón ballena?|Un pez|Un mamífero|Un reptil|Respira por branquias.",
+        "¿Cuántas patas tiene una araña?|Ocho|Seis|Diez|No es un insecto.",
+        "¿Cómo se llama el animal que come plantas y carne?|Omnívoro|Herbívoro|Carnívoro|El oso negro es ejemplo.",
+        "¿Qué felino es el más grande?|El tigre|El león|El jaguar|Tiene rayas.",
+        "¿En qué animal es el macho quien gesta las crías?|El caballito de mar|El pingüino|La rana toro|Tiene una bolsa.",
+        "¿Qué animal duerme colgado boca abajo?|El murciélago|El búho|El mapache|Es nocturno.",
+        "¿Cómo se llama la cría de la rana?|Renacuajo|Larva de mosca|Alevín|Vive en el agua.",
+        "¿Qué mamífero marino usa piedras para abrir conchas?|La nutria marina|La foca|El manatí|Flota boca arriba.",
+        "¿Dónde viven los pingüinos en libertad, principalmente?|En el hemisferio sur|En el Polo Norte|En los desiertos del norte|Piensa en la Antártida."
+    };
+
+    static {
+        sumar("Medicina", MEDICINA);
+        sumar("Ciencia", CIENCIA);
+        sumar("Animales", ANIMALES);
+    }
+
+    private static void sumar(String tema, String[] nuevas) {
+        int i = java.util.Arrays.asList(NOMBRES).indexOf(tema);
+        java.util.List<String[]> todas = new java.util.ArrayList<>(java.util.Arrays.asList(NIVELES[i]));
+        for (String linea : nuevas) todas.add(linea.split("\\|"));
+        NIVELES[i] = todas.toArray(new String[0][]);
+    }
 }
